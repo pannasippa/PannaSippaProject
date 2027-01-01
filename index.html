@@ -95,10 +95,19 @@
             animation: fadeIn 0.45s ease forwards;
         }
         html {
-            scroll-padding-top: 7rem;
+            scroll-padding-top: 8.5rem;
         }
         body.no-scroll {
             overflow: hidden;
+        }
+        @media (max-width: 374px) {
+            .brand-logo {
+                height: 3.6rem !important;
+            }
+            .brand-tagline {
+                font-size: 9px;
+                letter-spacing: 0.02em;
+            }
         }
         @media (max-width: 767px) {
             input, textarea, select {
@@ -179,28 +188,28 @@
     <!-- 2. Sticky Header / Navigation Bar -->
     <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-sand/70 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="relative flex items-center justify-between min-h-20 py-2">
+            <div class="relative grid grid-cols-[auto_minmax(0,1fr)_auto] lg:grid-cols-[1fr_auto_1fr] items-center min-h-[6.75rem] py-2">
                 <!-- Mobile Menu Button -->
-                <button id="mobileMenuBtn" class="md:hidden min-w-11 min-h-11 p-2 -ml-2 text-charcoal hover:text-sage transition-colors" aria-label="Open menu">
+                <button id="mobileMenuBtn" class="lg:hidden min-w-11 min-h-11 p-2 -ml-2 text-charcoal hover:text-sage transition-colors justify-self-start" aria-label="Open menu">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" aria-hidden="true" class="lucide lucide-menu w-5 h-5"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
                 </button>
 
                 <!-- Left Nav Links (Desktop) -->
-                <nav class="hidden md:flex items-center space-x-7 text-sm tracking-wide text-charcoal-light">
+                <nav class="hidden lg:flex items-center space-x-7 text-sm tracking-wide text-charcoal-light justify-self-start">
                     <a href="#shop" class="hover:text-charcoal transition-colors">Shop</a>
                     <a href="#purpose" class="hover:text-charcoal transition-colors">By Purpose</a>
                     <a href="#gifting" class="hover:text-charcoal transition-colors">Custom Gifting</a>
                 </nav>
 
-                <!-- Brand Logo (Centered) -->
-                <a href="#" class="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex flex-col items-center group">
-                    <img src="assets/logo.png" alt="Panna Sippa" class="h-10 sm:h-12 w-auto">
-                    <span class="hidden sm:block text-[10px] sm:text-[11px] tracking-wide text-terracotta mt-0.5">Wisdom in every creation !</span>
+                <!-- Brand lockup: wordmark and tagline -->
+                <a href="#" class="justify-self-center flex flex-col items-center group min-w-0 px-1" aria-label="Panna Sippa home">
+                    <img src="assets/logo.png" alt="Panna Sippa" class="brand-logo h-[4.15rem] sm:h-[4.75rem] lg:h-[5.35rem] w-auto max-w-full object-contain">
+                    <span class="brand-tagline mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] leading-none tracking-[0.04em] sm:tracking-wide text-terracotta whitespace-nowrap">Wisdom in every creation !</span>
                 </a>
 
                 <!-- Right Nav Links & Icons -->
-                <div class="flex items-center justify-end space-x-1 sm:space-x-6">
-                    <nav class="hidden md:flex items-center space-x-7 text-sm tracking-wide text-charcoal-light mr-2">
+                <div class="flex items-center justify-end space-x-1 sm:space-x-6 justify-self-end">
+                    <nav class="hidden lg:flex items-center space-x-7 text-sm tracking-wide text-charcoal-light mr-2">
                         <a href="#blank-canvas" class="hover:text-charcoal transition-colors">Our Story</a>
                         <button type="button" onclick="openEnquiryModal('contact')" class="hover:text-charcoal transition-colors">Contact</button>
                     </nav>
@@ -227,7 +236,7 @@
         </div>
 
         <!-- Mobile Navigation Drawer -->
-        <div id="mobileMenu" class="hidden md:hidden border-t border-sand/60 bg-paper px-6 py-3 space-y-1 text-sm tracking-wide animate-fade-in">
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-sand/60 bg-paper px-6 py-3 space-y-1 text-sm tracking-wide animate-fade-in">
             <a href="#shop" class="block py-3 text-charcoal hover:text-sage-dark mobile-link">Shop Collection</a>
             <a href="#purpose" class="block py-3 text-charcoal hover:text-sage-dark mobile-link">Shop By Purpose</a>
             <a href="#gifting" class="block py-3 text-charcoal hover:text-sage-dark mobile-link">Custom &amp; Corporate Gifting</a>
@@ -862,7 +871,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-sand/70">
                 <!-- Brand Blurb -->
                 <div class="md:col-span-5">
-                    <img src="assets/logo.png" alt="Panna Sippa" class="h-14 w-auto">
+                    <img src="assets/logo.png" alt="Panna Sippa" class="h-24 w-auto">
                     <p class="text-sm text-charcoal-light leading-relaxed font-light mt-4 max-w-sm">
                         Panna Sippa is a celebration of slow mornings, creative hands, and the quiet joy of putting pen to paper. Wisdom in every creation !
                     </p>
