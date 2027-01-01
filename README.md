@@ -11,9 +11,11 @@ This repository is the live site for [pannasippa.com](https://pannasippa.com), h
 - Single-page shop
 - Cleaned logo with the Gemini mark removed
 - Brand-safe product images only
-- Shopping bag stored in the browser
+- Shopping bag saved in the browser
+- Product options chosen before adding to the bag
 - Orders sent to WhatsApp: `+91 96571 80690`
-- Enquiry form wired to Salesforce Web-to-Lead
+- Enquiry and waitlist forms wired to Salesforce Web-to-Lead
+- Shipping, returns, and privacy pages
 
 ## Preview locally
 

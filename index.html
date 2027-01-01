@@ -5,7 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Panna Sippa — Wisdom in every creation !</title>
     <meta name="description" content="Panna Sippa — Wisdom in every creation ! Aesthetic journals, sketchbooks, and thoughtful stationery. Order on WhatsApp.">
+    <link rel="canonical" href="https://pannasippa.com/">
+    <meta name="theme-color" content="#FAF9F6">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Panna Sippa">
+    <meta property="og:title" content="Panna Sippa — Wisdom in every creation !">
+    <meta property="og:description" content="Aesthetic journals, sketchbooks, and thoughtful stationery. Order on WhatsApp.">
+    <meta property="og:url" content="https://pannasippa.com/">
+    <meta property="og:image" content="https://pannasippa.com/assets/logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Panna Sippa — Wisdom in every creation !">
+    <meta name="twitter:description" content="Aesthetic journals, sketchbooks, and thoughtful stationery. Order on WhatsApp.">
     <link rel="icon" href="assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/"></script>
     <!-- Google Fonts: Cormorant Garamond, Playfair Display & DM Sans -->
@@ -457,8 +469,8 @@
                             </p>
                         </div>
 
-                        <button onclick="addToCart('everyday-companion')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
-                            Add to Bag — ₹299
+                        <button onclick="openQuickView('everyday-companion')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Choose Options — ₹299
                         </button>
                     </div>
                 </article>
@@ -502,8 +514,8 @@
                             </p>
                         </div>
 
-                        <button onclick="addToCart('memory-keeper')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
-                            Add to Bag — ₹449
+                        <button onclick="openQuickView('memory-keeper')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Choose Options — ₹449
                         </button>
                     </div>
                 </article>
@@ -547,8 +559,8 @@
                             </p>
                         </div>
 
-                        <button onclick="addToCart('studio-sketchbook')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
-                            Add to Bag — ₹599
+                        <button onclick="openQuickView('studio-sketchbook')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Choose Options — ₹599
                         </button>
                     </div>
                 </article>
@@ -592,8 +604,8 @@
                             </p>
                         </div>
 
-                        <button onclick="addToCart('calm-tracker')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
-                            Add to Bag — ₹499
+                        <button onclick="openQuickView('calm-tracker')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Choose Options — ₹499
                         </button>
                     </div>
                 </article>
@@ -637,8 +649,8 @@
                             </p>
                         </div>
 
-                        <button onclick="addToCart('executive-diary')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
-                            Add to Bag — ₹749
+                        <button onclick="openQuickView('executive-diary')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Choose Options — ₹749
                         </button>
                     </div>
                 </article>
@@ -676,8 +688,8 @@
                             </p>
                         </div>
 
-                        <button onclick="addToCart('pastel-highlighters')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
-                            Add to Bag — ₹199
+                        <button onclick="openQuickView('pastel-highlighters')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Choose Options — ₹199
                         </button>
                     </div>
                 </article>
@@ -832,6 +844,15 @@
             <p id="waitlistMsg" class="hidden text-xs text-sage-dark font-medium mt-4 animate-fade-in">
                 Thank you! You’re on the list for early access &amp; launch treats.
             </p>
+            <form id="waitlistLeadForm" class="hidden" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DgL00000oVIIP" method="POST">
+                <input type="hidden" name="oid" value="00DgL00000oVIIP">
+                <input type="hidden" name="retURL" value="https://pannasippa.com">
+                <input type="hidden" name="lead_source" value="Web">
+                <input type="hidden" name="first_name" value="Waitlist">
+                <input type="hidden" name="last_name" value="Signup">
+                <input type="hidden" name="email" id="waitlistLeadEmail" value="">
+                <input type="hidden" name="description" value="Website waitlist signup">
+            </form>
         </div>
     </section>
 
@@ -846,10 +867,10 @@
                         Panna Sippa is a celebration of slow mornings, creative hands, and the quiet joy of putting pen to paper. Wisdom in every creation !
                     </p>
                     <div class="flex items-center space-x-4 mt-6">
-                        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-charcoal-light hover:text-charcoal hover:border-charcoal transition-colors" aria-label="Instagram @pannasippa">
+                        <a href="https://www.instagram.com/pannasippa/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-charcoal-light hover:text-charcoal hover:border-charcoal transition-colors" aria-label="Instagram @pannasippa">
                             <i data-lucide="instagram" class="w-4 h-4"></i>
                         </a>
-                        <a href="https://pinterest.com/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-charcoal-light hover:text-charcoal hover:border-charcoal transition-colors" aria-label="Pinterest @pannasippa">
+                        <a href="https://www.pinterest.com/pannasippa/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-charcoal-light hover:text-charcoal hover:border-charcoal transition-colors" aria-label="Pinterest @pannasippa">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bookmark" aria-hidden="true" class="lucide lucide-bookmark w-4 h-4"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg>
                         </a>
                         <span class="text-xs text-charcoal-light tracking-wide">@pannasippa</span>
@@ -864,6 +885,9 @@
                         <li><a href="#purpose" class="hover:text-charcoal transition-colors">Shop by Purpose</a></li>
                         <li><a href="#gifting" class="hover:text-charcoal transition-colors">Gifting &amp; B2B</a></li>
                         <li><a href="#blank-canvas" class="hover:text-charcoal transition-colors">Our Story</a></li>
+                        <li><a href="shipping.html" class="hover:text-charcoal transition-colors">Shipping</a></li>
+                        <li><a href="returns.html" class="hover:text-charcoal transition-colors">Returns</a></li>
+                        <li><a href="privacy.html" class="hover:text-charcoal transition-colors">Privacy</a></li>
                     </ul>
                 </div>
 
@@ -895,18 +919,21 @@
                 <p class="text-xs text-charcoal-light/80 font-light">
                     © 2027 Panna Sippa. Wisdom in every creation !
                 </p>
-                <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-medium tracking-wider text-charcoal-light">
-                    <span class="px-2.5 py-1 bg-beige rounded border border-sand">UPI</span>
-                    <span class="px-2.5 py-1 bg-beige rounded border border-sand">VISA</span>
-                    <span class="px-2.5 py-1 bg-beige rounded border border-sand">MASTERCARD</span>
-                    <span class="px-2.5 py-1 bg-beige rounded border border-sand">RuPay</span>
+                <div class="flex flex-col items-center sm:items-end gap-2">
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-medium tracking-wider text-charcoal-light">
+                        <span class="px-2.5 py-1 bg-beige rounded border border-sand">UPI</span>
+                        <span class="px-2.5 py-1 bg-beige rounded border border-sand">VISA</span>
+                        <span class="px-2.5 py-1 bg-beige rounded border border-sand">MASTERCARD</span>
+                        <span class="px-2.5 py-1 bg-beige rounded border border-sand">RuPay</span>
+                    </div>
+                    <p class="text-[11px] text-charcoal-light/80 font-light">Payment is confirmed on WhatsApp after you order.</p>
                 </div>
             </div>
         </div>
     </footer>
 
     <!-- Quick View / Customization Modal -->
-    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm" onclick="if (event.target === this) closeQuickView()">
         <div class="bg-paper rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-sand animate-fade-in relative max-h-[90vh] overflow-y-auto">
             <button onclick="closeQuickView()" class="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 w-11 h-11 rounded-full bg-paper/80 border border-sand flex items-center justify-center text-charcoal hover:bg-beige transition-colors" aria-label="Close modal">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
@@ -952,7 +979,7 @@
     </div>
 
     <!-- Corporate & Bulk Enquiry Modal -->
-    <div id="enquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+    <div id="enquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm" onclick="if (event.target === this) closeEnquiryModal()">
         <div class="bg-paper rounded-3xl max-w-lg w-full p-5 sm:p-9 shadow-2xl border border-sand animate-fade-in relative max-h-[90vh] overflow-y-auto">
             <button onclick="closeEnquiryModal()" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-11 h-11 rounded-full border border-sand flex items-center justify-center text-charcoal hover:bg-beige transition-colors" aria-label="Close modal">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
@@ -968,8 +995,9 @@
             </div>
             <form id="enquiryForm" class="space-y-4" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DgL00000oVIIP" method="POST">
                 <input type="hidden" name="oid" value="00DgL00000oVIIP">
-                <input type="hidden" name="retURL" value="http://pannasippa.com">
+                <input type="hidden" name="retURL" value="https://pannasippa.com">
                 <input type="hidden" name="lead_source" value="Web">
+                <input type="hidden" name="description" id="enquiryDescription" value="">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs text-charcoal mb-1.5" for="first_name">First Name *</label>
@@ -987,6 +1015,26 @@
                 <div>
                     <label class="block text-xs text-charcoal mb-1.5" for="email">Email *</label>
                     <input id="email" name="email" maxlength="80" type="email" required placeholder="you@email.com" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-sand text-sm focus:outline-none focus:border-sage">
+                </div>
+                <div id="enquiryGiftFields" class="space-y-4">
+                    <div>
+                        <label class="block text-xs text-charcoal mb-1.5" for="enquiryOccasion">Occasion</label>
+                        <input id="enquiryOccasion" maxlength="80" type="text" placeholder="Birthday, team welcome, festive gifting..." class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-sand text-sm focus:outline-none focus:border-sage">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-charcoal mb-1.5" for="enquiryQuantity">Quantity</label>
+                            <input id="enquiryQuantity" maxlength="20" type="text" placeholder="e.g. 25 kits" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-sand text-sm focus:outline-none focus:border-sage">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-charcoal mb-1.5" for="enquiryNeededBy">Needed by</label>
+                            <input id="enquiryNeededBy" type="date" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-sand text-sm focus:outline-none focus:border-sage">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-charcoal mb-1.5" for="enquiryMessage">Message</label>
+                    <textarea id="enquiryMessage" rows="3" maxlength="500" placeholder="Tell us what you need" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-sand text-sm focus:outline-none focus:border-sage resize-y"></textarea>
                 </div>
                 <button type="submit" class="w-full py-3.5 bg-charcoal text-paper text-sm tracking-wide rounded-full hover:bg-sage-dark transition-colors">
                     Send Enquiry
@@ -1035,7 +1083,7 @@
                 <span class="text-sm text-charcoal-light">Subtotal</span>
                 <span id="cartSubtotal" class="text-lg font-medium text-charcoal">₹0</span>
             </div>
-            <p class="text-[11px] text-charcoal-light/80 mb-5">Taxes included. Shipping calculated at checkout.</p>
+            <p class="text-[11px] text-charcoal-light/80 mb-5">Taxes included. Shipping and payment are confirmed on WhatsApp.</p>
             <button id="checkoutBtn" onclick="simulateCheckout()" class="w-full py-3.5 bg-charcoal text-paper text-sm tracking-wide rounded-full hover:bg-sage-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed" disabled="">
                 Order on WhatsApp
             </button>
@@ -1146,9 +1194,28 @@
         ];
 
         const categories = ['All', 'Art Books', 'Journals', 'Planners', 'Work & Study', 'Kawaii Pens'];
+        const CART_STORAGE_KEY = 'pannaSippaCart';
         let activeCategory = 'All';
         let searchQuery = '';
         let cart = [];
+        let enquiryMode = 'gifting';
+
+        function loadCart() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+                if (!Array.isArray(saved)) {
+                    cart = [];
+                    return;
+                }
+                cart = saved.filter(item => item && products.some(product => product.id === item.id) && Number(item.qty) > 0);
+            } catch (error) {
+                cart = [];
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        }
 
         // Quick View Selected State
         let qvProduct = null;
@@ -1281,8 +1348,8 @@
                             </p>
                         </div>
 
-                        <button onclick="addToCart('${p.id}')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
-                            Add to Bag — ₹${p.price}
+                        <button onclick="openQuickView('${p.id}')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Choose Options — ₹${p.price}
                         </button>
                     </div>
                 </article>
@@ -1297,6 +1364,7 @@
             qvSelectedSize = qvProduct.sizes[0];
             qvSelectedLayout = qvProduct.layouts[0];
             qvSelectedCover = qvProduct.covers[0];
+            history.replaceState(null, '', '#product/' + productId);
 
             const qvVisual = document.getElementById('qvVisual');
             qvVisual.className = qvProduct.image
@@ -1355,6 +1423,9 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             setBodyScrollLocked(false);
+            if (window.location.hash.startsWith('#product/')) {
+                history.replaceState(null, '', '#shop');
+            }
         }
 
         // Cart Logic
@@ -1421,6 +1492,7 @@
             document.getElementById('cartCountText').textContent = `(${totalItems})`;
             document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
             document.getElementById('checkoutBtn').disabled = cart.length === 0;
+            saveCart();
 
             // Free Shipping Bar (₹999 threshold)
             const threshold = 999;
@@ -1553,18 +1625,42 @@
 
         function resetEnquiryModal() {
             enquirySubmitting = false;
+            document.getElementById('enquiryForm').reset();
             document.getElementById('enquiryForm').classList.remove('hidden');
             document.getElementById('enquiryThanks').classList.add('hidden');
+            document.getElementById('enquiryDescription').value = '';
+        }
+
+        function fillEnquiryDescription() {
+            const parts = [];
+            if (enquiryMode === 'gifting') {
+                const occasion = document.getElementById('enquiryOccasion').value.trim();
+                const quantity = document.getElementById('enquiryQuantity').value.trim();
+                const neededBy = document.getElementById('enquiryNeededBy').value.trim();
+                if (occasion) parts.push('Occasion: ' + occasion);
+                if (quantity) parts.push('Quantity: ' + quantity);
+                if (neededBy) parts.push('Needed by: ' + neededBy);
+            } else {
+                parts.push('Contact enquiry');
+            }
+            const message = document.getElementById('enquiryMessage').value.trim();
+            if (message) parts.push('Message: ' + message);
+            document.getElementById('enquiryDescription').value = parts.join('\n');
         }
 
         function openEnquiryModal(mode = 'gifting') {
             resetEnquiryModal();
-            const isContact = mode === 'contact';
+            enquiryMode = mode === 'contact' ? 'contact' : 'gifting';
+            const isContact = enquiryMode === 'contact';
             document.getElementById('enquiryEyebrow').textContent = isContact ? 'Contact' : 'Custom & Bulk Orders';
             document.getElementById('enquiryTitle').textContent = isContact ? 'Get in Touch' : "Let's Curate Your Gift Box";
             document.getElementById('enquiryIntro').textContent = isContact
                 ? 'Share your name, mobile, and email, and we’ll get back to you soon.'
                 : 'Tell us a little about your occasion or team, and we’ll send over a custom lookbook and quote within 24 hours.';
+            document.getElementById('enquiryGiftFields').classList.toggle('hidden', isContact);
+            document.getElementById('enquiryMessage').placeholder = isContact
+                ? 'How can we help?'
+                : 'Tell us about the gift box, branding, or delivery city';
             const modal = document.getElementById('enquiryModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1596,9 +1692,11 @@
         // Event Listeners Initialization
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
+            loadCart();
             renderFilters();
             renderProducts();
             updateCartUI();
+            openProductFromHash();
 
             // Cart open button
             document.getElementById('cartOpenBtn').addEventListener('click', openCart);
@@ -1639,14 +1737,20 @@
             // Waitlist form
             document.getElementById('waitlistForm').addEventListener('submit', (e) => {
                 e.preventDefault();
+                const email = document.getElementById('waitlistEmail').value.trim();
+                document.getElementById('waitlistLeadEmail').value = email;
                 document.getElementById('waitlistEmail').value = '';
                 document.getElementById('waitlistMsg').classList.remove('hidden');
                 showToast('Welcome to the Panna Sippa waitlist!');
+                setTimeout(() => {
+                    document.getElementById('waitlistLeadForm').submit();
+                }, 1200);
             });
 
             document.getElementById('enquiryForm').addEventListener('submit', (e) => {
                 if (enquirySubmitting) return;
                 e.preventDefault();
+                fillEnquiryDescription();
                 enquirySubmitting = true;
                 e.target.classList.add('hidden');
                 document.getElementById('enquiryThanks').classList.remove('hidden');
@@ -1654,7 +1758,24 @@
                     e.target.submit();
                 }, 2500);
             });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                closeQuickView();
+                closeEnquiryModal();
+                closeCart();
+                document.getElementById('mobileMenu').classList.add('hidden');
+                document.getElementById('searchBar').classList.add('hidden');
+            });
         });
+
+        function openProductFromHash() {
+            const match = window.location.hash.match(/^#product\/([a-z0-9-]+)$/i);
+            if (!match) return;
+            if (products.some(product => product.id === match[1])) {
+                openQuickView(match[1]);
+            }
+        }
     </script>
 
 </body></html>
