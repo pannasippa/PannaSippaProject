@@ -1,0 +1,11 @@
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Local working copies and source material — not part of the live site
+/PannaSippaProject/
+/PannaWebSites/
+/Sample/
+/old/
+/wesite/

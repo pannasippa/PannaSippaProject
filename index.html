@@ -1,302 +1,1660 @@
-<!doctype html>
-<html lang="en">
-  <head>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="Panna Sippa is a happy little corner for stationery, journaling, and thoughtful everyday finds."
-    >
-    <meta name="theme-color" content="#fffaf8">
-    <title>Panna Sippa — little things, lovely days</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Panna Sippa — Wisdom in every creation !</title>
+    <meta name="description" content="Panna Sippa — Wisdom in every creation ! Aesthetic journals, sketchbooks, and thoughtful stationery. Order on WhatsApp.">
+    <link rel="icon" href="assets/favicon.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display & DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAF9F6',
+                        beige: '#EFECE6',
+                        sage: '#8A9A86',
+                        'sage-dark': '#6F7F6B',
+                        terracotta: '#B88B72',
+                        'terracotta-dark': '#9C735B',
+                        charcoal: '#2C2A29',
+                        'charcoal-light': '#5A5653',
+                        sand: '#DFD9CE'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #2C2A29;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Subtle paper grain overlay */
+        .paper-texture {
+            background-image: radial-gradient(rgba(44, 42, 41, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        /* Custom soft transitions */
+        .card-lift {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px -10px rgba(44, 42, 41, 0.08);
+        }
+        /* Realistic soft book shadow */
+        .book-shadow {
+            box-shadow: 
+                inset 4px 0 10px rgba(255, 255, 255, 0.4),
+                inset -2px 0 6px rgba(44, 42, 41, 0.05),
+                10px 14px 22px -6px rgba(44, 42, 41, 0.14);
+        }
+        .book-spine {
+            background: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, rgba(255,255,255,0.2) 40%, rgba(0,0,0,0.03) 100%);
+        }
+        /* Hide scrollbar for horizontal pill lists on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.45s ease forwards;
+        }
+        html {
+            scroll-padding-top: 7rem;
+        }
+        body.no-scroll {
+            overflow: hidden;
+        }
+        @media (max-width: 767px) {
+            input, textarea, select {
+                font-size: 16px !important;
+            }
+            #quickViewModal,
+            #enquiryModal {
+                padding: 0;
+                align-items: stretch;
+            }
+            #quickViewModal > div,
+            #enquiryModal > div {
+                width: 100%;
+                max-width: none;
+                max-height: 100dvh;
+                height: 100dvh;
+                border-radius: 0;
+                padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+            }
+            #quickViewModal > div {
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            #quickViewModal .grid {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                min-height: 0;
+            }
+            #quickViewModal .grid > div:last-child {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                min-height: 0;
+                overflow: hidden;
+            }
+            #quickViewModal .grid > div:last-child > div:first-child {
+                overflow-y: auto;
+                flex: 1;
+                min-height: 0;
+                padding-bottom: 0.75rem;
+            }
+            #qvVisual,
+            #qvVisual img {
+                min-height: 140px !important;
+                max-height: 24vh;
+            }
+            #qvAddToCartBtn {
+                margin-top: 0.75rem;
+                flex-shrink: 0;
+            }
+            #cartDrawer {
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+            #toast {
+                width: calc(100% - 2rem);
+                max-width: 22rem;
+                justify-content: center;
+                text-align: center;
+                bottom: max(1.25rem, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sage/20 selection:text-charcoal">
 
-    <div class="announcement">
-      <p>A happy little corner for your everyday ✳</p>
+    <!-- 1. Top Announcement Bar -->
+    <div class="bg-charcoal text-paper text-xs tracking-wide py-2.5 px-4 text-center">
+        <p class="font-light">
+            Thoughtfully crafted paper, delivered across India 
+            <span class="mx-2 text-terracotta">•</span> Free shipping on orders over ₹999 
+            <span class="mx-2 text-terracotta hidden sm:inline">•</span> 
+            <span class="hidden sm:inline">Custom gifting &amp; corporate kits available</span>
+        </p>
     </div>
 
-    <header class="site-header">
-      <button
-        class="icon-button menu-toggle"
-        id="menu-toggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-expanded="false"
-        aria-controls="primary-navigation"
-      >
-        <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-      </button>
+    <!-- 2. Sticky Header / Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-sand/70 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative flex items-center justify-between min-h-20 py-2">
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden min-w-11 min-h-11 p-2 -ml-2 text-charcoal hover:text-sage transition-colors" aria-label="Open menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" aria-hidden="true" class="lucide lucide-menu w-5 h-5"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+                </button>
 
-      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
-        <a href="#shop">Shop</a>
-        <a href="#story">Our story</a>
-        <a href="#footer">Say hello</a>
-      </nav>
+                <!-- Left Nav Links (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm tracking-wide text-charcoal-light">
+                    <a href="#shop" class="hover:text-charcoal transition-colors">Shop</a>
+                    <a href="#purpose" class="hover:text-charcoal transition-colors">By Purpose</a>
+                    <a href="#gifting" class="hover:text-charcoal transition-colors">Custom Gifting</a>
+                </nav>
 
-      <a class="wordmark" href="#top" aria-label="Panna Sippa home">
-        <span class="wordmark-name">panna sippa</span>
-        <span class="wordmark-note">little things, lovely days</span>
-      </a>
+                <!-- Brand Logo (Centered) -->
+                <a href="#" class="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex flex-col items-center group">
+                    <img src="assets/logo.png" alt="Panna Sippa" class="h-10 sm:h-12 w-auto">
+                    <span class="hidden sm:block text-[10px] sm:text-[11px] tracking-wide text-terracotta mt-0.5">Wisdom in every creation !</span>
+                </a>
 
-      <div class="header-actions">
-        <button
-          class="icon-button search-toggle"
-          id="search-toggle"
-          type="button"
-          aria-label="Open product search"
-          aria-expanded="false"
-          aria-controls="search-panel"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10.8" cy="10.8" r="6.8"></circle>
-            <path d="m16 16 5 5"></path>
-          </svg>
-        </button>
-        <button
-          class="bag-button"
-          id="bag-button"
-          type="button"
-          aria-label="Open shopping bag, 0 items"
-          aria-haspopup="dialog"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 8h14l1 13H4L5 8Z"></path>
-            <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-          </svg>
-          <span>Bag</span>
-          <span class="bag-count" id="bag-count" aria-live="polite">0</span>
-        </button>
-      </div>
+                <!-- Right Nav Links & Icons -->
+                <div class="flex items-center justify-end space-x-1 sm:space-x-6">
+                    <nav class="hidden md:flex items-center space-x-7 text-sm tracking-wide text-charcoal-light mr-2">
+                        <a href="#blank-canvas" class="hover:text-charcoal transition-colors">Our Story</a>
+                        <button type="button" onclick="openEnquiryModal('contact')" class="hover:text-charcoal transition-colors">Contact</button>
+                    </nav>
+                    <button id="searchToggleBtn" class="text-charcoal hover:text-sage-dark transition-colors min-w-11 min-h-11 p-2 flex items-center justify-center" aria-label="Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-5 h-5 stroke-[1.5]"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+                    </button>
+                    <button id="cartOpenBtn" class="relative text-charcoal hover:text-sage-dark transition-colors min-w-11 min-h-11 p-2 flex items-center justify-center" aria-label="Open cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-bag" aria-hidden="true" class="lucide lucide-shopping-bag w-5 h-5 stroke-[1.5]"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>
+                        <span id="cartBadge" class="absolute -top-1 -right-2 bg-terracotta text-paper text-[10px] font-medium w-4 h-4 rounded-full flex items-center justify-center transition-transform scale-0">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expandable Search Bar -->
+        <div id="searchBar" class="hidden border-t border-sand/60 bg-paper px-4 py-3 animate-fade-in">
+            <div class="max-w-2xl mx-auto flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-4 h-4 text-charcoal-light"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+                <input id="searchInput" type="text" placeholder="Search journals, sketchbooks, trackers, pastel pens..." class="w-full bg-transparent text-sm text-charcoal placeholder:text-charcoal-light/60 focus:outline-none py-1">
+                <button id="searchCloseBtn" class="text-charcoal-light hover:text-charcoal min-w-11 min-h-11 p-2 flex items-center justify-center" aria-label="Close search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-sand/60 bg-paper px-6 py-3 space-y-1 text-sm tracking-wide animate-fade-in">
+            <a href="#shop" class="block py-3 text-charcoal hover:text-sage-dark mobile-link">Shop Collection</a>
+            <a href="#purpose" class="block py-3 text-charcoal hover:text-sage-dark mobile-link">Shop By Purpose</a>
+            <a href="#gifting" class="block py-3 text-charcoal hover:text-sage-dark mobile-link">Custom &amp; Corporate Gifting</a>
+            <a href="#blank-canvas" class="block py-3 text-charcoal hover:text-sage-dark mobile-link">Our Story &amp; Blank Canvas</a>
+            <button type="button" onclick="openEnquiryModal('contact')" class="block w-full text-left py-3 text-charcoal hover:text-sage-dark mobile-link">Contact Us</button>
+        </div>
     </header>
 
-    <div class="search-panel" id="search-panel" hidden>
-      <label for="product-search">Find a little something</label>
-      <input
-        id="product-search"
-        type="search"
-        placeholder="Try “notebook”"
-        autocomplete="off"
-      >
-    </div>
+    <!-- 3. Hero Banner -->
+    <section class="relative bg-beige paper-texture overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 text-center lg:text-left z-10">
+                    <span class="inline-block text-xs uppercase tracking-[0.22em] text-terracotta mb-4 font-medium">
+                        Wisdom in every creation !
+                    </span>
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.08] font-normal text-charcoal mb-6">
+                        Pages Waiting <br class="hidden sm:inline">for Your <span class="italic text-sage-dark">Story.</span>
+                    </h1>
+                    <p class="text-charcoal-light text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-9 font-light">
+                        Aesthetic journals, artist-ready sketchbooks, and thoughtful stationery designed to hold your everyday ideas, memories, and masterpieces.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#shop" class="w-full sm:w-auto px-8 py-3.5 bg-charcoal text-paper text-sm tracking-wide rounded-full hover:bg-sage-dark transition-colors duration-300 shadow-sm text-center">
+                            Explore the Collection
+                        </a>
+                        <a href="#gifting" class="w-full sm:w-auto px-8 py-3.5 border border-charcoal/30 text-charcoal text-sm tracking-wide rounded-full hover:border-charcoal hover:bg-paper/60 transition-colors duration-300 text-center">
+                            Gift Something Special
+                        </a>
+                    </div>
+                </div>
 
-    <div class="ticker" aria-label="Shop stationery, journaling, and little gifts">
-      <div class="ticker-track" aria-hidden="true">
-        <span>Paper goods</span><b>✳</b><span>Journaling joy</span><b>✳</b>
-        <span>Little gifts</span><b>✳</b><span>Made for everyday</span><b>✳</b>
-        <span>Paper goods</span><b>✳</b><span>Journaling joy</span><b>✳</b>
-        <span>Little gifts</span><b>✳</b><span>Made for everyday</span><b>✳</b>
-      </div>
-    </div>
+                <!-- Right Aesthetic Flatlay Illustration -->
+                <div class="lg:col-span-6 relative flex justify-center items-center min-h-[340px] sm:min-h-[420px]">
+                    <!-- Soft Decorative Backdrop Circle -->
+                    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-sage/15 -top-4 right-4 sm:right-10 blur-2xl"></div>
+                    <div class="absolute w-64 h-64 rounded-full bg-terracotta/15 bottom-0 left-6 blur-2xl"></div>
 
-    <main id="main">
-      <section class="hero page-width" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> A little joy for your desk</p>
-          <h1 id="hero-title">Make room for<br>the <em>lovely little</em><br>things.</h1>
-          <p class="hero-description">
-            A feel-good collection of paper treasures and thoughtful finds for
-            notes, plans, and all the in-between moments.
-          </p>
-          <a class="button button-dark" href="#shop">Find your little happy <span aria-hidden="true">→</span></a>
-          <p class="hero-footnote">Picked with care. Made to make you smile.</p>
+                    <!-- Journal Stack Composition -->
+                    <div class="relative w-full max-w-md h-[340px] sm:h-[400px]">
+                        <!-- Back Sage Sketchbook -->
+                        <div class="absolute left-6 sm:left-10 top-6 w-48 sm:w-56 h-64 sm:h-72 bg-sage/85 rounded-r-xl rounded-l-sm book-shadow transform -rotate-6 flex overflow-hidden">
+                            <div class="w-3 h-full book-spine"></div>
+                            <div class="p-6 flex flex-col justify-between w-full">
+                                <span class="text-[9px] uppercase tracking-[0.25em] text-paper/80">Studio Series</span>
+                                <div class="border border-paper/40 p-3 text-center">
+                                    <p class="font-serif text-lg text-paper italic">Sketch &amp; Dream</p>
+                                </div>
+                                <span class="text-[9px] tracking-widest text-paper/70 text-right">PANNA SIPPA</span>
+                            </div>
+                        </div>
+
+                        <!-- Front Ivory Signature Journal -->
+                        <div class="absolute right-4 sm:right-8 top-12 w-52 sm:w-60 h-72 sm:h-80 bg-paper rounded-r-xl rounded-l-sm book-shadow transform rotate-3 flex overflow-hidden border border-sand">
+                            <div class="w-3.5 h-full book-spine bg-sand/40"></div>
+                            <div class="p-7 flex flex-col justify-between w-full relative">
+                                <!-- Bookmark Ribbon -->
+                                <div class="absolute top-0 right-6 w-2.5 h-16 bg-terracotta/80 rounded-b-sm"></div>
+                                <span class="text-[9px] uppercase tracking-[0.25em] text-charcoal-light">Blank Canvas</span>
+                                <div class="my-auto text-center">
+                                    <!-- Botanical SVG -->
+                                    <svg class="w-16 h-16 mx-auto mb-3 text-sage" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2">
+                                        <path d="M32 54 C32 34, 32 18, 32 10" stroke-linecap="round"></path>
+                                        <path d="M32 42 C22 40, 16 32, 18 24 C24 26, 30 32, 32 42Z" stroke-linejoin="round"></path>
+                                        <path d="M32 34 C42 32, 48 24, 46 16 C40 18, 34 24, 32 34Z" stroke-linejoin="round"></path>
+                                        <path d="M32 24 C25 22, 22 16, 23 11 C28 13, 31 18, 32 24Z" stroke-linejoin="round"></path>
+                                    </svg>
+                                    <p class="font-serif text-xl text-charcoal">Panna Sippa</p>
+                                    <p class="text-[10px] text-charcoal-light italic mt-1">Thoughts &amp; Memories</p>
+                                </div>
+                                <div class="w-12 h-px bg-sand mx-auto"></div>
+                            </div>
+                        </div>
+
+                        <!-- Minimalist Brass/Terracotta Pen SVG -->
+                        <div class="absolute bottom-4 left-2 sm:left-8 w-44 h-4 bg-terracotta rounded-full shadow-md transform rotate-12 flex items-center justify-end pr-2">
+                            <div class="w-8 h-1.5 bg-paper/40 rounded-full mr-auto ml-3"></div>
+                            <div class="w-4 h-4 bg-charcoal rounded-r-full -mr-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="hero-art" role="img" aria-label="A cheerful illustrated desk with a notebook, pen, and flowers">
-          <span class="art-sparkle sparkle-one" aria-hidden="true">✳</span>
-          <span class="art-sparkle sparkle-two" aria-hidden="true">✦</span>
-          <span class="art-sparkle sparkle-three" aria-hidden="true">✧</span>
-          <div class="sun-shape" aria-hidden="true"></div>
-          <div class="hero-note note-back" aria-hidden="true">
-            <span class="note-smile">☻</span>
-            <span class="note-lines"></span>
-          </div>
-          <div class="hero-note note-front" aria-hidden="true">
-            <span class="note-label">today's little list</span>
-            <span class="note-check"><i></i> take it slow</span>
-            <span class="note-check"><i></i> write a note</span>
-            <span class="note-check"><i></i> find a reason to smile</span>
-            <span class="note-flower">✿</span>
-          </div>
-          <div class="pencil" aria-hidden="true"><span></span></div>
-          <div class="flower-pot" aria-hidden="true">
-            <span class="flower-stem stem-one"></span>
-            <span class="flower-stem stem-two"></span>
-            <span class="flower-bloom bloom-one">✿</span>
-            <span class="flower-bloom bloom-two">✿</span>
-            <span class="pot"></span>
-          </div>
-          <span class="art-caption" aria-hidden="true">A desk day, made sweeter</span>
-        </div>
-      </section>
-
-      <section class="shop-section page-width" id="shop" aria-labelledby="shop-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span></span> The feel-good edit</p>
-            <h2 id="shop-title">Little finds, <em>big smiles.</em></h2>
-          </div>
-          <p class="section-intro">Meet a few desk-side favourites<br>to brighten your everyday.</p>
-        </div>
-
-        <p class="search-empty" id="search-empty" role="status" hidden>
-          No little finds match that search. Try another word.
-        </p>
-
-        <div class="product-grid" id="product-grid">
-          <article class="product-card" data-name="The Everyday Notebook">
-            <div class="product-art art-notebook" aria-hidden="true">
-              <span class="product-sparkle">✦</span>
-              <div class="notebook-shape">
-                <span class="notebook-binding"></span>
-                <span class="notebook-title">little<br>by little</span>
-                <span class="notebook-flower">✿</span>
-              </div>
-              <span class="art-sticker">one day<br>at a time</span>
-            </div>
-            <div class="product-info">
-              <div>
-                <h3>The Everyday Notebook</h3>
-                <p class="product-category">For all the thoughts</p>
-              </div>
-              <p class="product-price">₹349</p>
-            </div>
-            <button class="add-button" type="button" data-product="The Everyday Notebook" data-price="349">
-              Add to bag <span aria-hidden="true">+</span>
-            </button>
-          </article>
-
-          <article class="product-card" data-name="Tiny Joy Sticker Sheet">
-            <div class="product-art art-stickers" aria-hidden="true">
-              <span class="sticker star-sticker">✦</span>
-              <span class="sticker flower-sticker">✿</span>
-              <span class="sticker heart-sticker">♥</span>
-              <span class="sticker smile-sticker">☺</span>
-              <span class="sticker cup-sticker">♡</span>
-              <span class="product-art-label">a little<br>extra lovely</span>
-            </div>
-            <div class="product-info">
-              <div>
-                <h3>Tiny Joy Sticker Sheet</h3>
-                <p class="product-category">For notes with personality</p>
-              </div>
-              <p class="product-price">₹199</p>
-            </div>
-            <button class="add-button" type="button" data-product="Tiny Joy Sticker Sheet" data-price="199">
-              Add to bag <span aria-hidden="true">+</span>
-            </button>
-          </article>
-
-          <article class="product-card" data-name="The Slow Sunday Journal">
-            <div class="product-art art-journal" aria-hidden="true">
-              <span class="journal-sun"></span>
-              <div class="journal-shape">
-                <span class="journal-topline">THE SLOW</span>
-                <span class="journal-main">Sunday<br>journal</span>
-                <span class="journal-bottom">a place to pause</span>
-              </div>
-              <span class="journal-flower flower-left">✿</span>
-              <span class="journal-flower flower-right">✿</span>
-            </div>
-            <div class="product-info">
-              <div>
-                <h3>The Slow Sunday Journal</h3>
-                <p class="product-category">For a softer start</p>
-              </div>
-              <p class="product-price">₹499</p>
-            </div>
-            <button class="add-button" type="button" data-product="The Slow Sunday Journal" data-price="499">
-              Add to bag <span aria-hidden="true">+</span>
-            </button>
-          </article>
-
-          <article class="product-card" data-name="A Note for You Card Set">
-            <div class="product-art art-cards" aria-hidden="true">
-              <div class="mini-card card-one"><span>just<br>because</span><i>♡</i></div>
-              <div class="mini-card card-two"><span>you make<br>life lovely</span><i>✿</i></div>
-              <span class="card-ribbon">say it<br>on paper</span>
-            </div>
-            <div class="product-info">
-              <div>
-                <h3>A Note for You Card Set</h3>
-                <p class="product-category">For someone on your mind</p>
-              </div>
-              <p class="product-price">₹299</p>
-            </div>
-            <button class="add-button" type="button" data-product="A Note for You Card Set" data-price="299">
-              Add to bag <span aria-hidden="true">+</span>
-            </button>
-          </article>
-        </div>
-        <p class="catalog-note">Sample products and prices — update these with your real collection before launch.</p>
-      </section>
-
-      <section class="story-section" id="story" aria-labelledby="story-title">
-        <div class="story-inner page-width">
-          <div class="story-stamp" aria-hidden="true">
-            <span class="stamp-top">A LITTLE NOTE</span>
-            <span class="stamp-flower">✿</span>
-            <span class="stamp-bottom">FROM US TO YOU</span>
-          </div>
-          <div class="story-copy">
-            <p class="eyebrow"><span></span> The Panna Sippa feeling</p>
-            <h2 id="story-title">The small things<br>are <em>the big things.</em></h2>
-            <p>
-              We believe a fresh page, a thoughtful note, or a favourite pen
-              can turn an ordinary day into something lovely. Panna Sippa is
-              here to make those everyday moments feel a little more yours.
+    <!-- 4. Shop by Mood & Purpose (4-Column Grid) -->
+    <section id="purpose" class="py-14 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs uppercase tracking-[0.22em] text-sage-dark font-medium">Find Your Companion</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-charcoal mt-2 mb-4">Shop by Mood &amp; Purpose</h2>
+            <p class="text-charcoal-light text-sm sm:text-base font-light">
+                Every page has a feeling. Choose the collection that speaks to how you create, reflect, and organize your days.
             </p>
-            <a class="text-link" href="#footer">A little more about us <span aria-hidden="true">→</span></a>
-          </div>
         </div>
-      </section>
 
-      <section class="closing-note page-width" aria-label="A note from Panna Sippa">
-        <span aria-hidden="true">✳</span>
-        <p>Make today a little more lovely.</p>
-        <span aria-hidden="true">✳</span>
-      </section>
-    </main>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Purpose Card 1 -->
+            <button onclick="filterByPurpose('Art Books')" class="group text-left bg-beige/70 hover:bg-beige rounded-2xl p-7 card-lift border border-sand/60 flex flex-col justify-between h-full">
+                <div>
+                    <div class="w-12 h-12 rounded-full bg-paper flex items-center justify-center text-terracotta mb-6 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="palette" aria-hidden="true" class="lucide lucide-palette w-5 h-5 stroke-[1.5]"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-charcoal mb-3">For the Dreamers &amp; Painters</h3>
+                    <p class="text-sm text-charcoal-light leading-relaxed font-light">
+                        Thick, forgiving pages made to hold your boldest brushstrokes, watercolors, and quiet sketches without a trace of bleed.
+                    </p>
+                </div>
+                <span class="inline-flex items-center text-xs uppercase tracking-[0.15em] text-charcoal font-medium mt-6 group-hover:text-sage-dark transition-colors">
+                    Shop Art Books <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </span>
+            </button>
 
-    <footer class="site-footer" id="footer">
-      <div class="footer-inner page-width">
-        <div class="footer-brand">
-          <a class="wordmark footer-wordmark" href="#top">
-            <span class="wordmark-name">panna sippa</span>
-            <span class="wordmark-note">little things, lovely days</span>
-          </a>
-          <p>Thoughtful little finds for the everyday.</p>
+            <!-- Purpose Card 2 -->
+            <button onclick="filterByPurpose('Journals')" class="group text-left bg-beige/70 hover:bg-beige rounded-2xl p-7 card-lift border border-sand/60 flex flex-col justify-between h-full">
+                <div>
+                    <div class="w-12 h-12 rounded-full bg-paper flex items-center justify-center text-sage-dark mb-6 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="feather" aria-hidden="true" class="lucide lucide-feather w-5 h-5 stroke-[1.5]"><path d="M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z"></path><path d="M16 8 2 22"></path><path d="M17.488 15H9"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-charcoal mb-3">For the Storytellers &amp; Crafters</h3>
+                    <p class="text-sm text-charcoal-light leading-relaxed font-light">
+                        Soft, dreamy paper for late-night thoughts, travel memories, pressed flowers, and joyful sticker spreads.
+                    </p>
+                </div>
+                <span class="inline-flex items-center text-xs uppercase tracking-[0.15em] text-charcoal font-medium mt-6 group-hover:text-sage-dark transition-colors">
+                    Shop Journals <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </span>
+            </button>
+
+            <!-- Purpose Card 3 -->
+            <button onclick="filterByPurpose('Planners')" class="group text-left bg-beige/70 hover:bg-beige rounded-2xl p-7 card-lift border border-sand/60 flex flex-col justify-between h-full">
+                <div>
+                    <div class="w-12 h-12 rounded-full bg-paper flex items-center justify-center text-terracotta mb-6 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" aria-hidden="true" class="lucide lucide-sun w-5 h-5 stroke-[1.5]"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-charcoal mb-3">For Your Everyday Rhythm</h3>
+                    <p class="text-sm text-charcoal-light leading-relaxed font-light">
+                        Clean, calming layouts built to track your habits, organize your goals, and bring a little peace to busy days.
+                    </p>
+                </div>
+                <span class="inline-flex items-center text-xs uppercase tracking-[0.15em] text-charcoal font-medium mt-6 group-hover:text-sage-dark transition-colors">
+                    Shop Planners <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </span>
+            </button>
+
+            <!-- Purpose Card 4 -->
+            <button onclick="filterByPurpose('Work &amp; Study')" class="group text-left bg-beige/70 hover:bg-beige rounded-2xl p-7 card-lift border border-sand/60 flex flex-col justify-between h-full">
+                <div>
+                    <div class="w-12 h-12 rounded-full bg-paper flex items-center justify-center text-sage-dark mb-6 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="briefcase" aria-hidden="true" class="lucide lucide-briefcase w-5 h-5 stroke-[1.5]"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-charcoal mb-3">For the Modern Desk</h3>
+                    <p class="text-sm text-charcoal-light leading-relaxed font-light">
+                        Timeless, elevated notebooks that look just as good in a boardroom as they do beside your morning coffee.
+                    </p>
+                </div>
+                <span class="inline-flex items-center text-xs uppercase tracking-[0.15em] text-charcoal font-medium mt-6 group-hover:text-sage-dark transition-colors">
+                    Shop Work &amp; Study <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </span>
+            </button>
         </div>
-        <div class="footer-links">
-          <a href="#shop">Shop the edit</a>
-          <a href="#story">Our story</a>
-          <span class="footer-placeholder">Contact details coming soon</span>
+    </section>
+
+    <!-- 5. Interactive Product Collection & Quick-Add Shop -->
+    <section id="shop" class="py-14 sm:py-24 bg-paper border-t border-sand/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-medium">Curated Stationery</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-charcoal mt-2">The Collection</h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
+                    <button onclick="setCategory('All')" class="px-5 py-2 rounded-full text-xs tracking-wide whitespace-nowrap transition-all duration-200 bg-charcoal text-paper shadow-sm">
+                        All
+                    </button>
+                
+                    <button onclick="setCategory('Art Books')" class="px-5 py-2 rounded-full text-xs tracking-wide whitespace-nowrap transition-all duration-200 bg-beige/70 text-charcoal-light hover:bg-beige hover:text-charcoal">
+                        Art Books
+                    </button>
+                
+                    <button onclick="setCategory('Journals')" class="px-5 py-2 rounded-full text-xs tracking-wide whitespace-nowrap transition-all duration-200 bg-beige/70 text-charcoal-light hover:bg-beige hover:text-charcoal">
+                        Journals
+                    </button>
+                
+                    <button onclick="setCategory('Planners')" class="px-5 py-2 rounded-full text-xs tracking-wide whitespace-nowrap transition-all duration-200 bg-beige/70 text-charcoal-light hover:bg-beige hover:text-charcoal">
+                        Planners
+                    </button>
+                
+                    <button onclick="setCategory('Work &amp; Study')" class="px-5 py-2 rounded-full text-xs tracking-wide whitespace-nowrap transition-all duration-200 bg-beige/70 text-charcoal-light hover:bg-beige hover:text-charcoal">
+                        Work &amp; Study
+                    </button>
+                
+                    <button onclick="setCategory('Kawaii Pens')" class="px-5 py-2 rounded-full text-xs tracking-wide whitespace-nowrap transition-all duration-200 bg-beige/70 text-charcoal-light hover:bg-beige hover:text-charcoal">
+                        Kawaii Pens
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
+                <article class="group bg-paper rounded-2xl border border-sand/70 overflow-hidden card-lift flex flex-col justify-between">
+                    <!-- Product Visual Area -->
+                    <div class="relative bg-beige/60 h-64 flex items-center justify-center p-6 overflow-hidden cursor-pointer" onclick="openQuickView('everyday-companion')">
+                        
+                <div class="w-36 h-48 rounded-r-lg rounded-l-sm book-shadow relative flex overflow-hidden border border-charcoal/10 transition-transform duration-500 group-hover:scale-105" style="background-color: #EFECE6">
+                    <div class="w-2.5 h-full book-spine shrink-0"></div>
+                    <div class="p-4 flex flex-col justify-between w-full relative">
+                        <div class="absolute top-0 right-4 w-2 h-10 rounded-b-sm opacity-80" style="background-color: #8A9A86"></div>
+                        <span class="text-[7px] uppercase tracking-[0.22em] text-charcoal-light/80">Panna Sippa</span>
+                        <div class="text-center my-auto">
+                            <div class="w-6 h-px mx-auto mb-2 opacity-40" style="background-color: #8A9A86"></div>
+                            <p class="font-serif text-sm italic text-charcoal">Everyday Notes</p>
+                        </div>
+                        <span class="text-[7px] tracking-widest text-charcoal-light/80 text-right">EST. INDIA</span>
+                    </div>
+                </div>
+            
+                        <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.18em] text-charcoal-light bg-paper/85 px-3 py-1 rounded-full">
+                            Work &amp; Study
+                        </span>
+                        <button onclick="event.stopPropagation(); openQuickView('everyday-companion')" class="absolute bottom-4 right-4 bg-paper/95 text-charcoal text-xs px-4 py-2 rounded-full shadow-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-charcoal hover:text-paper">
+                            Quick View
+                        </button>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-6 flex flex-col flex-1 justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-2xl text-charcoal leading-snug cursor-pointer hover:text-sage-dark transition-colors" onclick="openQuickView('everyday-companion')">
+                                    The Everyday Companion Notebook
+                                </h3>
+                                <span class="text-base font-medium text-charcoal shrink-0">₹299</span>
+                            </div>
+                            <p class="text-xs text-charcoal-light leading-relaxed font-light mb-5">
+                                Smooth, effortless pages for class notes, sudden ideas, and daily to-dos.
+                            </p>
+                        </div>
+
+                        <button onclick="addToCart('everyday-companion')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Add to Bag — ₹299
+                        </button>
+                    </div>
+                </article>
+            
+                <article class="group bg-paper rounded-2xl border border-sand/70 overflow-hidden card-lift flex flex-col justify-between">
+                    <!-- Product Visual Area -->
+                    <div class="relative bg-beige/60 h-64 flex items-center justify-center p-6 overflow-hidden cursor-pointer" onclick="openQuickView('memory-keeper')">
+                        
+                <div class="w-36 h-48 rounded-r-lg rounded-l-sm book-shadow relative flex overflow-hidden border border-charcoal/10 transition-transform duration-500 group-hover:scale-105" style="background-color: #FAF9F6">
+                    <div class="w-2.5 h-full book-spine shrink-0"></div>
+                    <div class="p-4 flex flex-col justify-between w-full relative">
+                        <div class="absolute top-0 right-4 w-2 h-10 rounded-b-sm opacity-80" style="background-color: #B88B72"></div>
+                        <span class="text-[7px] uppercase tracking-[0.22em] text-charcoal-light/80">Panna Sippa</span>
+                        <div class="text-center my-auto">
+                            <div class="w-6 h-px mx-auto mb-2 opacity-40" style="background-color: #B88B72"></div>
+                            <p class="font-serif text-sm italic text-charcoal">Memory Keeper</p>
+                        </div>
+                        <span class="text-[7px] tracking-widest text-charcoal-light/80 text-right">EST. INDIA</span>
+                    </div>
+                </div>
+            
+                        <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.18em] text-charcoal-light bg-paper/85 px-3 py-1 rounded-full">
+                            Journals
+                        </span>
+                        <button onclick="event.stopPropagation(); openQuickView('memory-keeper')" class="absolute bottom-4 right-4 bg-paper/95 text-charcoal text-xs px-4 py-2 rounded-full shadow-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-charcoal hover:text-paper">
+                            Quick View
+                        </button>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-6 flex flex-col flex-1 justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-2xl text-charcoal leading-snug cursor-pointer hover:text-sage-dark transition-colors" onclick="openQuickView('memory-keeper')">
+                                    The Memory Keeper Journal
+                                </h3>
+                                <span class="text-base font-medium text-charcoal shrink-0">₹449</span>
+                            </div>
+                            <p class="text-xs text-charcoal-light leading-relaxed font-light mb-5">
+                                Warm, creamy pages built for journaling, scrapbooking, and creative chaos.
+                            </p>
+                        </div>
+
+                        <button onclick="addToCart('memory-keeper')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Add to Bag — ₹449
+                        </button>
+                    </div>
+                </article>
+            
+                <article class="group bg-paper rounded-2xl border border-sand/70 overflow-hidden card-lift flex flex-col justify-between">
+                    <!-- Product Visual Area -->
+                    <div class="relative bg-beige/60 h-64 flex items-center justify-center p-6 overflow-hidden cursor-pointer" onclick="openQuickView('studio-sketchbook')">
+                        
+                <div class="w-36 h-48 rounded-r-lg rounded-l-sm book-shadow relative flex overflow-hidden border border-charcoal/10 transition-transform duration-500 group-hover:scale-105" style="background-color: #8A9A86">
+                    <div class="w-2.5 h-full book-spine shrink-0"></div>
+                    <div class="p-4 flex flex-col justify-between w-full relative">
+                        <div class="absolute top-0 right-4 w-2 h-10 rounded-b-sm opacity-80" style="background-color: #FAF9F6"></div>
+                        <span class="text-[7px] uppercase tracking-[0.22em] text-paper/70">Panna Sippa</span>
+                        <div class="text-center my-auto">
+                            <div class="w-6 h-px mx-auto mb-2 opacity-40" style="background-color: #FAF9F6"></div>
+                            <p class="font-serif text-sm italic text-paper">Studio Art Book</p>
+                        </div>
+                        <span class="text-[7px] tracking-widest text-paper/70 text-right">EST. INDIA</span>
+                    </div>
+                </div>
+            
+                        <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.18em] text-charcoal-light bg-paper/85 px-3 py-1 rounded-full">
+                            Art Books
+                        </span>
+                        <button onclick="event.stopPropagation(); openQuickView('studio-sketchbook')" class="absolute bottom-4 right-4 bg-paper/95 text-charcoal text-xs px-4 py-2 rounded-full shadow-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-charcoal hover:text-paper">
+                            Quick View
+                        </button>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-6 flex flex-col flex-1 justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-2xl text-charcoal leading-snug cursor-pointer hover:text-sage-dark transition-colors" onclick="openQuickView('studio-sketchbook')">
+                                    The Studio Sketchbook
+                                </h3>
+                                <span class="text-base font-medium text-charcoal shrink-0">₹599</span>
+                            </div>
+                            <p class="text-xs text-charcoal-light leading-relaxed font-light mb-5">
+                                Rich, textured pages that welcome watercolors, acrylics, and gouache.
+                            </p>
+                        </div>
+
+                        <button onclick="addToCart('studio-sketchbook')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Add to Bag — ₹599
+                        </button>
+                    </div>
+                </article>
+            
+                <article class="group bg-paper rounded-2xl border border-sand/70 overflow-hidden card-lift flex flex-col justify-between">
+                    <!-- Product Visual Area -->
+                    <div class="relative bg-beige/60 h-64 flex items-center justify-center p-6 overflow-hidden cursor-pointer" onclick="openQuickView('calm-tracker')">
+                        
+                <div class="w-36 h-48 rounded-r-lg rounded-l-sm book-shadow relative flex overflow-hidden border border-charcoal/10 transition-transform duration-500 group-hover:scale-105" style="background-color: #DFD9CE">
+                    <div class="w-2.5 h-full book-spine shrink-0"></div>
+                    <div class="p-4 flex flex-col justify-between w-full relative">
+                        <div class="absolute top-0 right-4 w-2 h-10 rounded-b-sm opacity-80" style="background-color: #2C2A29"></div>
+                        <span class="text-[7px] uppercase tracking-[0.22em] text-charcoal-light/80">Panna Sippa</span>
+                        <div class="text-center my-auto">
+                            <div class="w-6 h-px mx-auto mb-2 opacity-40" style="background-color: #2C2A29"></div>
+                            <p class="font-serif text-sm italic text-charcoal">Calm Rhythm</p>
+                        </div>
+                        <span class="text-[7px] tracking-widest text-charcoal-light/80 text-right">EST. INDIA</span>
+                    </div>
+                </div>
+            
+                        <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.18em] text-charcoal-light bg-paper/85 px-3 py-1 rounded-full">
+                            Planners
+                        </span>
+                        <button onclick="event.stopPropagation(); openQuickView('calm-tracker')" class="absolute bottom-4 right-4 bg-paper/95 text-charcoal text-xs px-4 py-2 rounded-full shadow-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-charcoal hover:text-paper">
+                            Quick View
+                        </button>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-6 flex flex-col flex-1 justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-2xl text-charcoal leading-snug cursor-pointer hover:text-sage-dark transition-colors" onclick="openQuickView('calm-tracker')">
+                                    The Calm Habit &amp; Wellness Tracker
+                                </h3>
+                                <span class="text-base font-medium text-charcoal shrink-0">₹499</span>
+                            </div>
+                            <p class="text-xs text-charcoal-light leading-relaxed font-light mb-5">
+                                Small daily wins, beautifully mapped out.
+                            </p>
+                        </div>
+
+                        <button onclick="addToCart('calm-tracker')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Add to Bag — ₹499
+                        </button>
+                    </div>
+                </article>
+            
+                <article class="group bg-paper rounded-2xl border border-sand/70 overflow-hidden card-lift flex flex-col justify-between">
+                    <!-- Product Visual Area -->
+                    <div class="relative bg-beige/60 h-64 flex items-center justify-center p-6 overflow-hidden cursor-pointer" onclick="openQuickView('executive-diary')">
+                        
+                <div class="w-36 h-48 rounded-r-lg rounded-l-sm book-shadow relative flex overflow-hidden border border-charcoal/10 transition-transform duration-500 group-hover:scale-105" style="background-color: #2C2A29">
+                    <div class="w-2.5 h-full book-spine shrink-0"></div>
+                    <div class="p-4 flex flex-col justify-between w-full relative">
+                        <div class="absolute top-0 right-4 w-2 h-10 rounded-b-sm opacity-80" style="background-color: #B88B72"></div>
+                        <span class="text-[7px] uppercase tracking-[0.22em] text-paper/70">Panna Sippa</span>
+                        <div class="text-center my-auto">
+                            <div class="w-6 h-px mx-auto mb-2 opacity-40" style="background-color: #B88B72"></div>
+                            <p class="font-serif text-sm italic text-paper">Executive</p>
+                        </div>
+                        <span class="text-[7px] tracking-widest text-paper/70 text-right">EST. INDIA</span>
+                    </div>
+                </div>
+            
+                        <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.18em] text-charcoal-light bg-paper/85 px-3 py-1 rounded-full">
+                            Work &amp; Study
+                        </span>
+                        <button onclick="event.stopPropagation(); openQuickView('executive-diary')" class="absolute bottom-4 right-4 bg-paper/95 text-charcoal text-xs px-4 py-2 rounded-full shadow-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-charcoal hover:text-paper">
+                            Quick View
+                        </button>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-6 flex flex-col flex-1 justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-2xl text-charcoal leading-snug cursor-pointer hover:text-sage-dark transition-colors" onclick="openQuickView('executive-diary')">
+                                    The Executive Office Diary
+                                </h3>
+                                <span class="text-base font-medium text-charcoal shrink-0">₹749</span>
+                            </div>
+                            <p class="text-xs text-charcoal-light leading-relaxed font-light mb-5">
+                                Understated luxury for meetings, milestones, and big ideas.
+                            </p>
+                        </div>
+
+                        <button onclick="addToCart('executive-diary')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Add to Bag — ₹749
+                        </button>
+                    </div>
+                </article>
+            
+                <article class="group bg-paper rounded-2xl border border-sand/70 overflow-hidden card-lift flex flex-col justify-between">
+                    <!-- Product Visual Area -->
+                    <div class="relative bg-beige/60 h-64 flex items-center justify-center p-6 overflow-hidden cursor-pointer" onclick="openQuickView('pastel-highlighters')">
+                        
+                    <div class="relative flex items-center justify-center gap-3 h-48">
+                        <div class="w-5 h-32 rounded-full bg-sage shadow-md transform -rotate-12 border border-paper/40 flex flex-col justify-between py-2 items-center"><div class="w-3 h-5 bg-paper/60 rounded-sm"></div></div>
+                        <div class="w-5 h-36 rounded-full bg-terracotta shadow-md transform -rotate-3 border border-paper/40 flex flex-col justify-between py-2 items-center"><div class="w-3 h-5 bg-paper/60 rounded-sm"></div></div>
+                        <div class="w-5 h-32 rounded-full bg-sand shadow-md transform rotate-6 border border-charcoal/10 flex flex-col justify-between py-2 items-center"><div class="w-3 h-5 bg-charcoal/20 rounded-sm"></div></div>
+                        <div class="w-5 h-28 rounded-full bg-charcoal/80 shadow-md transform rotate-12 border border-paper/20 flex flex-col justify-between py-2 items-center"><div class="w-3 h-4 bg-paper/50 rounded-sm"></div></div>
+                    </div>
+                
+                        <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.18em] text-charcoal-light bg-paper/85 px-3 py-1 rounded-full">
+                            Kawaii Pens
+                        </span>
+                        <button onclick="event.stopPropagation(); openQuickView('pastel-highlighters')" class="absolute bottom-4 right-4 bg-paper/95 text-charcoal text-xs px-4 py-2 rounded-full shadow-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-charcoal hover:text-paper">
+                            Quick View
+                        </button>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-6 flex flex-col flex-1 justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-2xl text-charcoal leading-snug cursor-pointer hover:text-sage-dark transition-colors" onclick="openQuickView('pastel-highlighters')">
+                                    Minimalist Pastel Highlighter Set
+                                </h3>
+                                <span class="text-base font-medium text-charcoal shrink-0">₹199</span>
+                            </div>
+                            <p class="text-xs text-charcoal-light leading-relaxed font-light mb-5">
+                                Soft, earthy ink shades that highlight without shouting.
+                            </p>
+                        </div>
+
+                        <button onclick="addToCart('pastel-highlighters')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Add to Bag — ₹199
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden text-center py-16">
+                <p class="font-serif text-2xl text-charcoal mb-2">No pages found matching your search.</p>
+                <p class="text-sm text-charcoal-light mb-5">Try clearing your filters or searching for "Journal" or "Sketchbook".</p>
+                <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full border border-charcoal text-xs uppercase tracking-widest hover:bg-charcoal hover:text-paper transition-colors">
+                    View All Products
+                </button>
+            </div>
         </div>
-        <p class="copyright">© <span id="current-year"></span> Panna Sippa. Made with a little love.</p>
-      </div>
+    </section>
+
+    <!-- 6. Signature Feature — "The Blank Canvas" (Split Banner) -->
+    <section id="blank-canvas" class="py-14 sm:py-28 bg-beige/80 border-y border-sand/60 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Left Visual Side-by-Side Comparison -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6 items-center">
+                    <!-- Plain Minimalist Cover -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-[220px] aspect-[3/4] bg-paper rounded-r-xl rounded-l-sm book-shadow border border-sand flex flex-col justify-between p-5 relative overflow-hidden">
+                            <div class="w-2.5 h-full absolute left-0 top-0 book-spine bg-sand/30"></div>
+                            <span class="text-[8px] uppercase tracking-[0.22em] text-charcoal-light/70 pl-2">Blank Edition</span>
+                            <div class="pl-2 text-center">
+                                <div class="w-8 h-px bg-sand mx-auto mb-2"></div>
+                                <p class="font-serif text-sm text-charcoal/60 italic">Your canvas</p>
+                            </div>
+                            <span class="text-[8px] text-charcoal-light/50 text-right">Panna Sippa</span>
+                        </div>
+                        <span class="text-xs tracking-wide text-charcoal-light mt-4 font-light">As it arrives</span>
+                    </div>
+
+                    <!-- Decorated Customized Cover -->
+                    <div class="flex flex-col items-center mt-6 sm:mt-10">
+                        <div class="w-full max-w-[220px] aspect-[3/4] bg-paper rounded-r-xl rounded-l-sm book-shadow border border-sand flex flex-col justify-between p-5 relative overflow-hidden">
+                            <div class="w-2.5 h-full absolute left-0 top-0 book-spine bg-sand/30"></div>
+                            <!-- Decorative Tape Sticker -->
+                            <div class="w-16 h-4 bg-sage/35 absolute -top-1 right-6 transform rotate-12"></div>
+                            <!-- Hand-painted floral circle -->
+                            <div class="absolute top-10 right-5 w-14 h-14 rounded-full bg-terracotta/15 blur-[1px]"></div>
+                            <div class="pl-2 flex items-center justify-between">
+                                <span class="text-[8px] uppercase tracking-[0.2em] text-sage-dark font-medium">Customised</span>
+                                <span class="w-2 h-2 rounded-full bg-terracotta/70"></span>
+                            </div>
+                            <!-- Central Floral & Embroidery SVG -->
+                            <div class="pl-2 text-center z-10">
+                                <svg class="w-20 h-20 mx-auto text-terracotta" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.3">
+                                    <path d="M40 68 C40 48, 36 32, 42 18" stroke="#6F7F6B" stroke-linecap="round"></path>
+                                    <circle cx="42" cy="18" r="6" fill="#B88B72" fill-opacity="0.25"></circle>
+                                    <circle cx="34" cy="24" r="5" fill="#8A9A86" fill-opacity="0.25"></circle>
+                                    <circle cx="50" cy="26" r="4.5" fill="#B88B72" fill-opacity="0.2"></circle>
+                                    <path d="M40 48 C28 45, 24 36, 26 30 C32 33, 38 40, 40 48Z" stroke="#6F7F6B" fill="#8A9A86" fill-opacity="0.2"></path>
+                                    <path d="M40 42 C52 38, 56 30, 54 24 C48 27, 42 34, 40 42Z" stroke="#6F7F6B" fill="#8A9A86" fill-opacity="0.2"></path>
+                                </svg>
+                                <p class="font-serif text-base text-charcoal italic -mt-2">Meera's 2026</p>
+                            </div>
+                            <!-- Little star/stitch stickers -->
+                            <div class="pl-2 flex justify-between items-center text-[9px] text-sage-dark tracking-widest">
+                                <span>✦ ✧</span>
+                                <span class="w-10 h-3 bg-terracotta/25 rounded-sm transform -rotate-3"></span>
+                            </div>
+                        </div>
+                        <span class="text-xs tracking-wide text-charcoal font-medium mt-4">Made yours</span>
+                    </div>
+                </div>
+
+                <!-- Right Copy -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-medium">The Blank Canvas</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-3 mb-6 leading-tight">
+                        Minimal by Design.<br><span class="italic text-sage-dark">Made to Be Yours.</span>
+                    </h2>
+                    <p class="text-charcoal-light text-base leading-relaxed font-light mb-5">
+                        Most of our covers arrive in calm, subtle whites and warm neutrals—not just for their timeless look, but because they are a blank canvas waiting for your touch.
+                    </p>
+                    <p class="text-charcoal-light text-base leading-relaxed font-light mb-8">
+                        Paint on them, layer them with stickers, add delicate embroidery, or keep them effortlessly simple. However you express yourself, your cover tells your story before the first page even opens.
+                    </p>
+                    <a href="#shop" onclick="filterByPurpose('Journals')" class="inline-flex items-center px-8 py-3.5 bg-charcoal text-paper text-sm tracking-wide rounded-full hover:bg-sage-dark transition-colors">
+                        Customize Your Canvas <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-4 h-4 ml-2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Corporate & Personal Gifting Section -->
+    <section id="gifting" class="py-14 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-charcoal text-paper rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-7 p-6 sm:p-14 lg:p-16 flex flex-col justify-center">
+                <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-medium mb-3">Personal &amp; Corporate Gifting</span>
+                <h2 class="font-serif text-3xl sm:text-5xl leading-tight mb-5">
+                    Gifts That Feel Thoughtful, <span class="italic text-beige/90">Not Generic.</span>
+                </h2>
+                <p class="text-paper/80 text-sm sm:text-base leading-relaxed font-light max-w-xl mb-8">
+                    From birthdays and milestones to welcoming new teammates, curate aesthetic stationery combos wrapped in customized packaging. Choose your favorite journals, add minimalist pens or highlighters, and make every unboxing memorable.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openEnquiryModal()" class="px-8 py-3.5 bg-terracotta text-paper text-sm tracking-wide rounded-full hover:bg-terracotta-dark transition-colors text-center">
+                        Enquire for Corporate Orders
+                    </button>
+                    <a href="#shop" class="px-8 py-3.5 border border-paper/30 text-paper text-sm tracking-wide rounded-full hover:bg-paper/10 transition-colors text-center">
+                        Browse Gift-Worthy Picks
+                    </a>
+                </div>
+            </div>
+            <!-- Right Aesthetic Gift Box Graphic -->
+            <div class="lg:col-span-5 bg-sage/25 p-6 sm:p-10 flex items-center justify-center relative min-h-[240px] sm:min-h-[280px]">
+                <div class="w-60 h-60 rounded-2xl bg-paper text-charcoal shadow-2xl p-6 flex flex-col justify-between transform rotate-2 border border-sand">
+                    <div class="flex justify-between items-center border-b border-sand pb-3">
+                        <span class="font-serif text-lg">Panna Sippa</span>
+                        <span class="text-[9px] uppercase tracking-widest text-terracotta">Gift Box</span>
+                    </div>
+                    <div class="space-y-2.5 my-auto">
+                        <div class="flex items-center gap-3 text-xs text-charcoal-light">
+                            <span class="w-2 h-2 rounded-full bg-sage"></span> Signature A5 Journal
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-charcoal-light">
+                            <span class="w-2 h-2 rounded-full bg-terracotta"></span> Minimalist Pastel Pens
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-charcoal-light">
+                            <span class="w-2 h-2 rounded-full bg-charcoal"></span> Custom Name Sleeve &amp; Note
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-sand text-[10px] text-charcoal-light italic text-center">
+                        "Wrapped with care in India"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. "Coming Soon" Waitlist Strip -->
+    <section class="py-16 sm:py-20 bg-beige border-t border-sand/60">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <span class="text-xs uppercase tracking-[0.22em] text-sage-dark font-medium">On Our Desk Next</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-2 mb-4">More Magic Is on the Way.</h2>
+            <p class="text-charcoal-light text-sm sm:text-base leading-relaxed font-light mb-8">
+                We’re slowly expanding our little world of paper and art. Join our waitlist to get first access when we launch 
+                <span class="text-charcoal font-normal">cute minimalist Japanese-style stationery, specialty loose papers, original hand-drawn prints, custom stickers, and digital art templates.</span>
+            </p>
+            <form id="waitlistForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input id="waitlistEmail" type="email" required="" placeholder="Enter your email address" class="flex-1 px-5 py-3.5 rounded-full bg-paper border border-sand text-sm text-charcoal placeholder:text-charcoal-light/60 focus:outline-none focus:border-sage">
+                <button type="submit" class="px-7 py-3.5 bg-charcoal text-paper text-sm tracking-wide rounded-full hover:bg-sage-dark transition-colors whitespace-nowrap">
+                    Notify Me
+                </button>
+            </form>
+            <p id="waitlistMsg" class="hidden text-xs text-sage-dark font-medium mt-4 animate-fade-in">
+                Thank you! You’re on the list for early access &amp; launch treats.
+            </p>
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer id="footer" class="bg-paper border-t border-sand/80 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-sand/70">
+                <!-- Brand Blurb -->
+                <div class="md:col-span-5">
+                    <img src="assets/logo.png" alt="Panna Sippa" class="h-14 w-auto">
+                    <p class="text-sm text-charcoal-light leading-relaxed font-light mt-4 max-w-sm">
+                        Panna Sippa is a celebration of slow mornings, creative hands, and the quiet joy of putting pen to paper. Wisdom in every creation !
+                    </p>
+                    <div class="flex items-center space-x-4 mt-6">
+                        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-charcoal-light hover:text-charcoal hover:border-charcoal transition-colors" aria-label="Instagram @pannasippa">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://pinterest.com/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-charcoal-light hover:text-charcoal hover:border-charcoal transition-colors" aria-label="Pinterest @pannasippa">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bookmark" aria-hidden="true" class="lucide lucide-bookmark w-4 h-4"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg>
+                        </a>
+                        <span class="text-xs text-charcoal-light tracking-wide">@pannasippa</span>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-3">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-charcoal font-medium mb-4">Explore</h4>
+                    <ul class="space-y-2.5 text-sm text-charcoal-light font-light">
+                        <li><a href="#shop" class="hover:text-charcoal transition-colors">Shop All</a></li>
+                        <li><a href="#purpose" class="hover:text-charcoal transition-colors">Shop by Purpose</a></li>
+                        <li><a href="#gifting" class="hover:text-charcoal transition-colors">Gifting &amp; B2B</a></li>
+                        <li><a href="#blank-canvas" class="hover:text-charcoal transition-colors">Our Story</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Enquiries -->
+                <div class="md:col-span-4">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-charcoal font-medium mb-4">Contact &amp; Enquiries</h4>
+                    <ul class="space-y-3 text-sm text-charcoal-light font-light">
+                        <li>
+                            <a href="mailto:info@pannasippa.com" class="flex items-center gap-2.5 hover:text-charcoal transition-colors" target="_blank" rel="noopener noreferrer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail w-4 h-4 text-terracotta"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg> info@pannasippa.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/919657180690" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-charcoal transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" aria-hidden="true" class="lucide lucide-message-circle w-4 h-4 text-sage-dark"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg> WhatsApp +91 96571 80690
+                            </a>
+                        </li>
+                        <li>
+                            <button onclick="openEnquiryModal()" class="flex items-center gap-2.5 hover:text-charcoal transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gift" aria-hidden="true" class="lucide lucide-gift w-4 h-4 text-terracotta"><path d="M12 7v14"></path><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"></path><rect x="3" y="7" width="18" height="4" rx="1"></rect></svg> Request a Corporate Quote
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar & Indian Payment Badges -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-charcoal-light/80 font-light">
+                    © 2027 Panna Sippa. Wisdom in every creation !
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-medium tracking-wider text-charcoal-light">
+                    <span class="px-2.5 py-1 bg-beige rounded border border-sand">UPI</span>
+                    <span class="px-2.5 py-1 bg-beige rounded border border-sand">VISA</span>
+                    <span class="px-2.5 py-1 bg-beige rounded border border-sand">MASTERCARD</span>
+                    <span class="px-2.5 py-1 bg-beige rounded border border-sand">RuPay</span>
+                </div>
+            </div>
+        </div>
     </footer>
 
-    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
-      <div class="cart-heading">
-        <div>
-          <p class="eyebrow"><span></span> Your little collection</p>
-          <h2 id="cart-title">Your bag <span id="cart-total-count">(0)</span></h2>
-        </div>
-        <button class="icon-button close-cart" id="close-cart" type="button" aria-label="Close shopping bag">
-          <span aria-hidden="true">×</span>
-        </button>
-      </div>
-      <div class="cart-items" id="cart-items"></div>
-      <p class="cart-empty" id="cart-empty">Your bag is waiting for a little something lovely.</p>
-      <div class="cart-summary">
-        <p><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></p>
-        <p class="cart-note">This is a local preview; checkout and payments are not connected yet.</p>
-      </div>
-    </dialog>
+    <!-- Quick View / Customization Modal -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+        <div class="bg-paper rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-sand animate-fade-in relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 w-11 h-11 rounded-full bg-paper/80 border border-sand flex items-center justify-center text-charcoal hover:bg-beige transition-colors" aria-label="Close modal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2">
+                <!-- Preview Visual -->
+                <div id="qvVisual" class="bg-beige p-10 flex items-center justify-center min-h-[260px]">
+                    <!-- Injected via JS -->
+                </div>
+                <!-- Options & Add to Cart -->
+                <div class="p-5 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span id="qvCategory" class="text-[10px] uppercase tracking-[0.2em] text-terracotta font-medium"></span>
+                        <h3 id="qvTitle" class="font-serif text-2xl sm:text-3xl text-charcoal mt-1"></h3>
+                        <p id="qvPrice" class="text-lg font-medium text-charcoal mt-1 mb-3"></p>
+                        <p id="qvDesc" class="text-xs text-charcoal-light leading-relaxed font-light mb-6"></p>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </body>
-</html>
+                        <!-- Size Selector -->
+                        <div class="mb-4">
+                            <span class="block text-[10px] uppercase tracking-[0.18em] text-charcoal-light mb-2">Size</span>
+                            <div id="qvSizes" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Page Layout Selector -->
+                        <div class="mb-4">
+                            <span class="block text-[10px] uppercase tracking-[0.18em] text-charcoal-light mb-2">Page Layout</span>
+                            <div id="qvLayouts" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Cover Vibe Selector -->
+                        <div class="mb-6">
+                            <span class="block text-[10px] uppercase tracking-[0.18em] text-charcoal-light mb-2">Cover Vibe</span>
+                            <div id="qvCovers" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+
+                    <button id="qvAddToCartBtn" class="w-full py-3.5 bg-charcoal text-paper text-sm tracking-wide rounded-full hover:bg-sage-dark transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Corporate & Bulk Enquiry Modal -->
+    <div id="enquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+        <div class="bg-paper rounded-3xl max-w-lg w-full p-5 sm:p-9 shadow-2xl border border-sand animate-fade-in relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeEnquiryModal()" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-11 h-11 rounded-full border border-sand flex items-center justify-center text-charcoal hover:bg-beige transition-colors" aria-label="Close modal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+            <span id="enquiryEyebrow" class="text-[10px] uppercase tracking-[0.22em] text-terracotta font-medium">Custom &amp; Bulk Orders</span>
+            <h3 id="enquiryTitle" class="font-serif text-2xl sm:text-3xl text-charcoal mt-1 mb-2 pr-10">Let's Curate Your Gift Box</h3>
+            <p id="enquiryIntro" class="text-xs text-charcoal-light font-light mb-6">
+                Tell us a little about your occasion or team, and we’ll send over a custom lookbook and quote within 24 hours.
+            </p>
+            <div id="enquiryThanks" class="hidden text-center py-10">
+                <p class="font-serif text-3xl text-charcoal mb-2">Thank you.</p>
+                <p class="text-sm text-charcoal-light font-light">We’ve received your enquiry and will get back to you soon.</p>
+            </div>
+            <form id="enquiryForm" class="space-y-4" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DgL00000oVIIP" method="POST">
+                <input type="hidden" name="oid" value="00DgL00000oVIIP">
+                <input type="hidden" name="retURL" value="http://pannasippa.com">
+                <input type="hidden" name="lead_source" value="Web">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-charcoal mb-1.5" for="first_name">First Name *</label>
+                        <input id="first_name" name="first_name" maxlength="40" type="text" required placeholder="First name" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-sand text-sm focus:outline-none focus:border-sage">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-charcoal mb-1.5" for="last_name">Last Name *</label>
+                        <input id="last_name" name="last_name" maxlength="80" type="text" required placeholder="Last name" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-sand text-sm focus:outline-none focus:border-sage">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-charcoal mb-1.5" for="mobile">Mobile *</label>
+                    <input id="mobile" name="mobile" maxlength="40" type="tel" required placeholder="+91 96571 80690" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-sand text-sm focus:outline-none focus:border-sage">
+                </div>
+                <div>
+                    <label class="block text-xs text-charcoal mb-1.5" for="email">Email *</label>
+                    <input id="email" name="email" maxlength="80" type="email" required placeholder="you@email.com" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-sand text-sm focus:outline-none focus:border-sage">
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-charcoal text-paper text-sm tracking-wide rounded-full hover:bg-sage-dark transition-colors">
+                    Send Enquiry
+                </button>
+                <p class="text-[11px] text-charcoal-light font-light text-center">This form sends your details to Salesforce. For a ready order, WhatsApp is fastest.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 10. Slide-over Shopping Cart Drawer -->
+    <div id="cartDrawerOverlay" class="fixed inset-0 z-50 hidden bg-charcoal/40 backdrop-blur-xs transition-opacity" onclick="closeCart()"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-paper shadow-2xl border-l border-sand transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+        <!-- Cart Header -->
+        <div class="p-6 border-b border-sand flex items-center justify-between">
+            <h3 class="font-serif text-2xl text-charcoal">Your Bag <span id="cartCountText" class="text-sm font-sans text-charcoal-light font-light">(0)</span></h3>
+            <button onclick="closeCart()" class="min-w-11 min-h-11 p-2 text-charcoal-light hover:text-charcoal rounded-full hover:bg-beige transition-colors flex items-center justify-center" aria-label="Close bag">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+
+        <!-- Free Shipping Progress Bar -->
+        <div class="px-6 py-4 bg-beige/60 border-b border-sand">
+            <p id="shippingText" class="text-xs text-charcoal mb-2 font-light">Add <span class="font-medium text-charcoal">₹999</span> more for complimentary shipping across India.</p>
+            <div class="w-full h-1.5 bg-sand rounded-full overflow-hidden">
+                <div id="shippingBar" class="h-full bg-sage-dark transition-all duration-500 rounded-full" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-5">
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16">
+                        <div class="w-14 h-14 rounded-full bg-beige flex items-center justify-center text-charcoal-light mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-bag" aria-hidden="true" class="lucide lucide-shopping-bag w-6 h-6 stroke-[1.3]"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>
+                        </div>
+                        <p class="font-serif text-xl text-charcoal mb-1">Your bag is currently empty</p>
+                        <p class="text-xs text-charcoal-light font-light mb-6">Explore our calm, crafted stationery to fill it up.</p>
+                        <button onclick="closeCart()" class="px-6 py-2.5 rounded-full bg-charcoal text-paper text-xs tracking-wide hover:bg-sage-dark transition-colors">
+                            Continue Browsing
+                        </button>
+                    </div>
+                </div>
+
+        <!-- Cart Footer -->
+        <div class="p-6 border-t border-sand bg-paper">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-sm text-charcoal-light">Subtotal</span>
+                <span id="cartSubtotal" class="text-lg font-medium text-charcoal">₹0</span>
+            </div>
+            <p class="text-[11px] text-charcoal-light/80 mb-5">Taxes included. Shipping calculated at checkout.</p>
+            <button id="checkoutBtn" onclick="simulateCheckout()" class="w-full py-3.5 bg-charcoal text-paper text-sm tracking-wide rounded-full hover:bg-sage-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed" disabled="">
+                Order on WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-charcoal text-paper px-6 py-3 rounded-full shadow-xl text-xs tracking-wide flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle" aria-hidden="true" class="lucide lucide-check-circle w-4 h-4 text-sage"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg>
+        <span id="toastMessage">Added to your bag</span>
+    </div>
+
+    <script>
+        // Product Catalog (Zero technical GSM or binding jargon)
+        const products = [
+            {
+                id: 'everyday-companion',
+                name: 'The Everyday Companion Notebook',
+                category: 'Work & Study',
+                price: 299,
+                tagline: 'Smooth, effortless pages for class notes, sudden ideas, and daily to-dos.',
+                description: 'Designed to keep up with your day. Whether you reach for a ballpoint pen, a highlighter, or a pencil, every page glides smoothly and stays neat.',
+                bg: '#EFECE6',
+                accent: '#8A9A86',
+                coverLabel: 'Everyday Notes',
+                image: 'assets/images/notebook-everyday.jpg',
+                sizes: ['A6', 'A5', 'A4'],
+                layouts: ['Lined', 'Grid', 'Plain'],
+                covers: ['Blank Canvas White', 'Warm Linen']
+            },
+            {
+                id: 'memory-keeper',
+                name: 'The Memory Keeper Journal',
+                category: 'Journals',
+                price: 449,
+                tagline: 'Warm, creamy pages built for journaling, scrapbooking, and creative chaos.',
+                description: 'Available in clean blank, lined, grid, or dotted layouts so you can write, paste, and doodle without limits.',
+                bg: '#FAF9F6',
+                accent: '#B88B72',
+                coverLabel: 'Memory Keeper',
+                image: 'assets/images/journal-illustrated.jpg',
+                sizes: ['A6', 'A5'],
+                layouts: ['Dot Grid', 'Plain', 'Lined', 'Grid'],
+                covers: ['Blank Canvas White', 'Warm Linen', 'Faux Leather']
+            },
+            {
+                id: 'studio-sketchbook',
+                name: 'The Studio Sketchbook',
+                category: 'Art Books',
+                price: 599,
+                tagline: 'Rich, textured pages that welcome watercolors, acrylics, and gouache.',
+                description: 'Built for artists who don’t want to hold back. Layer your colors, blend freely, and watch your artwork come alive on every spread.',
+                bg: '#8A9A86',
+                accent: '#FAF9F6',
+                coverLabel: 'Studio Art Book',
+                image: 'assets/images/sketchbook.jpg',
+                dark: true,
+                sizes: ['A5', 'A4', 'A3'],
+                layouts: ['Plain'],
+                covers: ['Warm Linen', 'Blank Canvas White']
+            },
+            {
+                id: 'calm-tracker',
+                name: 'The Calm Habit & Wellness Tracker',
+                category: 'Planners',
+                price: 499,
+                tagline: 'Small daily wins, beautifully mapped out.',
+                description: 'A gentle space to check in with yourself—track your routines, mood, and health goals with clutter-free layouts that actually make you want to show up.',
+                bg: '#DFD9CE',
+                accent: '#2C2A29',
+                coverLabel: 'Calm Rhythm',
+                image: 'assets/images/habit-tracker.jpg',
+                sizes: ['A5'],
+                layouts: ['Guided Tracker', 'Dot Grid'],
+                covers: ['Blank Canvas White', 'Warm Linen']
+            },
+            {
+                id: 'executive-diary',
+                name: 'The Executive Office Diary',
+                category: 'Work & Study',
+                price: 749,
+                tagline: 'Understated luxury for meetings, milestones, and big ideas.',
+                description: 'Sleek, durable covers paired with smooth, distraction-free pages that bring quiet sophistication to your workday.',
+                bg: '#2C2A29',
+                accent: '#B88B72',
+                coverLabel: 'Executive',
+                image: 'assets/images/journal-leather.jpg',
+                dark: true,
+                sizes: ['A5', 'A4'],
+                layouts: ['Lined', 'Grid', 'Plain'],
+                covers: ['Faux Leather', 'Warm Linen']
+            },
+            {
+                id: 'pastel-highlighters',
+                name: 'Minimalist Pastel Highlighter Set',
+                category: 'Kawaii Pens',
+                price: 199,
+                tagline: 'Soft, earthy ink shades that highlight without shouting.',
+                description: 'A curated set of gentle sage, muted clay, warm sand, and soft stone markers made to pair effortlessly with your journals.',
+                bg: '#EFECE6',
+                accent: '#B88B72',
+                coverLabel: 'Pastel Set',
+                isPenSet: true,
+                sizes: ['Set of 4'],
+                layouts: ['Soft Pastel Ink'],
+                covers: ['Matte Minimalist Pack']
+            }
+        ];
+
+        const categories = ['All', 'Art Books', 'Journals', 'Planners', 'Work & Study', 'Kawaii Pens'];
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let cart = [];
+
+        // Quick View Selected State
+        let qvProduct = null;
+        let qvSelectedSize = '';
+        let qvSelectedLayout = '';
+        let qvSelectedCover = '';
+
+        // Helper: Render aesthetic SVG/CSS mockup for a product
+        function renderProductVisual(product, large = false) {
+            if (product.image) {
+                if (large) {
+                    return `<img src="${product.image}" alt="${product.name}" class="w-full h-full min-h-[180px] sm:min-h-[260px] object-cover">`;
+                }
+                return `<img src="${product.image}" alt="${product.name}" class="absolute inset-0 w-full h-full object-cover">`;
+            }
+            if (product.isPenSet) {
+                return `
+                    <div class="relative flex items-center justify-center gap-3 ${large ? 'h-56' : 'h-48'}">
+                        <div class="w-5 h-32 rounded-full bg-sage shadow-md transform -rotate-12 border border-paper/40 flex flex-col justify-between py-2 items-center"><div class="w-3 h-5 bg-paper/60 rounded-sm"></div></div>
+                        <div class="w-5 h-36 rounded-full bg-terracotta shadow-md transform -rotate-3 border border-paper/40 flex flex-col justify-between py-2 items-center"><div class="w-3 h-5 bg-paper/60 rounded-sm"></div></div>
+                        <div class="w-5 h-32 rounded-full bg-sand shadow-md transform rotate-6 border border-charcoal/10 flex flex-col justify-between py-2 items-center"><div class="w-3 h-5 bg-charcoal/20 rounded-sm"></div></div>
+                        <div class="w-5 h-28 rounded-full bg-charcoal/80 shadow-md transform rotate-12 border border-paper/20 flex flex-col justify-between py-2 items-center"><div class="w-3 h-4 bg-paper/50 rounded-sm"></div></div>
+                    </div>
+                `;
+            }
+
+            const textColor = product.dark ? 'text-paper' : 'text-charcoal';
+            const subTextColor = product.dark ? 'text-paper/70' : 'text-charcoal-light/80';
+            const sizeClass = large ? 'w-44 h-56' : 'w-36 h-48';
+
+            return `
+                <div class="${sizeClass} rounded-r-lg rounded-l-sm book-shadow relative flex overflow-hidden border border-charcoal/10 transition-transform duration-500 group-hover:scale-105" style="background-color: ${product.bg}">
+                    <div class="w-2.5 h-full book-spine shrink-0"></div>
+                    <div class="p-4 flex flex-col justify-between w-full relative">
+                        <div class="absolute top-0 right-4 w-2 h-10 rounded-b-sm opacity-80" style="background-color: ${product.accent}"></div>
+                        <span class="text-[7px] uppercase tracking-[0.22em] ${subTextColor}">Panna Sippa</span>
+                        <div class="text-center my-auto">
+                            <div class="w-6 h-px mx-auto mb-2 opacity-40" style="background-color: ${product.accent}"></div>
+                            <p class="font-serif text-sm italic ${textColor}">${product.coverLabel}</p>
+                        </div>
+                        <span class="text-[7px] tracking-widest ${subTextColor} text-right">EST. INDIA</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Category Filter Pills
+        function renderFilters() {
+            const container = document.getElementById('filterPills');
+            container.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat;
+                return `
+                    <button onclick="setCategory('${cat}')" 
+                        class="min-h-10 px-5 py-2 rounded-full text-xs tracking-wide whitespace-nowrap transition-all duration-200 ${
+                            isActive 
+                                ? 'bg-charcoal text-paper shadow-sm' 
+                                : 'bg-beige/70 text-charcoal-light hover:bg-beige hover:text-charcoal'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderFilters();
+            renderProducts();
+        }
+
+        function filterByPurpose(cat) {
+            activeCategory = cat;
+            renderFilters();
+            renderProducts();
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            activeCategory = 'All';
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            renderFilters();
+            renderProducts();
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = products.filter(p => {
+                const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      p.tagline.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      p.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="group bg-paper rounded-2xl border border-sand/70 overflow-hidden card-lift flex flex-col justify-between">
+                    <!-- Product Visual Area -->
+                    <div class="relative bg-beige/60 h-64 overflow-hidden cursor-pointer" onclick="openQuickView('${p.id}')">
+                        ${renderProductVisual(p)}
+                        <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.18em] text-charcoal-light bg-paper/85 px-3 py-1 rounded-full">
+                            ${p.category}
+                        </span>
+                        <button onclick="event.stopPropagation(); openQuickView('${p.id}')" class="absolute bottom-4 right-4 bg-paper/95 text-charcoal text-xs px-4 py-2 rounded-full shadow-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-charcoal hover:text-paper">
+                            Quick View
+                        </button>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-2xl text-charcoal leading-snug cursor-pointer hover:text-sage-dark transition-colors" onclick="openQuickView('${p.id}')">
+                                    ${p.name}
+                                </h3>
+                                <span class="text-base font-medium text-charcoal shrink-0">₹${p.price}</span>
+                            </div>
+                            <p class="text-xs text-charcoal-light leading-relaxed font-light mb-5">
+                                ${p.tagline}
+                            </p>
+                        </div>
+
+                        <button onclick="addToCart('${p.id}')" class="w-full py-3 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.15em] font-medium hover:bg-charcoal hover:text-paper hover:border-charcoal transition-all duration-300">
+                            Add to Bag — ₹${p.price}
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Quick View Modal Logic
+        function openQuickView(productId) {
+            qvProduct = products.find(p => p.id === productId);
+            if (!qvProduct) return;
+
+            qvSelectedSize = qvProduct.sizes[0];
+            qvSelectedLayout = qvProduct.layouts[0];
+            qvSelectedCover = qvProduct.covers[0];
+
+            const qvVisual = document.getElementById('qvVisual');
+            qvVisual.className = qvProduct.image
+                ? 'bg-beige flex items-center justify-center min-h-[180px] sm:min-h-[260px] overflow-hidden'
+                : 'bg-beige p-6 sm:p-10 flex items-center justify-center min-h-[180px] sm:min-h-[260px]';
+            qvVisual.innerHTML = renderProductVisual(qvProduct, true);
+            document.getElementById('qvCategory').textContent = qvProduct.category;
+            document.getElementById('qvTitle').textContent = qvProduct.name;
+            document.getElementById('qvPrice').textContent = `₹${qvProduct.price}`;
+            document.getElementById('qvDesc').textContent = qvProduct.description;
+
+            renderQvOptions();
+
+            document.getElementById('qvAddToCartBtn').onclick = () => {
+                addToCart(qvProduct.id, {
+                    size: qvSelectedSize,
+                    layout: qvSelectedLayout,
+                    cover: qvSelectedCover
+                });
+                closeQuickView();
+            };
+
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setBodyScrollLocked(true);
+        }
+
+        function renderQvOptions() {
+            const renderGroup = (elId, items, selected, type) => {
+                document.getElementById(elId).innerHTML = items.map(item => `
+                    <button type="button" onclick="selectQvOption('${type}', '${item}')"
+                        class="min-h-10 px-3.5 py-2 rounded-full text-xs border transition-colors ${
+                            selected === item 
+                                ? 'bg-charcoal text-paper border-charcoal' 
+                                : 'bg-paper text-charcoal-light border-sand hover:border-charcoal'
+                        }">
+                        ${item}
+                    </button>
+                `).join('');
+            };
+            renderGroup('qvSizes', qvProduct.sizes, qvSelectedSize, 'size');
+            renderGroup('qvLayouts', qvProduct.layouts, qvSelectedLayout, 'layout');
+            renderGroup('qvCovers', qvProduct.covers, qvSelectedCover, 'cover');
+        }
+
+        function selectQvOption(type, value) {
+            if (type === 'size') qvSelectedSize = value;
+            if (type === 'layout') qvSelectedLayout = value;
+            if (type === 'cover') qvSelectedCover = value;
+            renderQvOptions();
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            setBodyScrollLocked(false);
+        }
+
+        // Cart Logic
+        function addToCart(productId, options = null) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const chosenSize = options?.size || product.sizes[0];
+            const chosenLayout = options?.layout || product.layouts[0];
+            const chosenCover = options?.cover || product.covers[0];
+            const cartKey = `${productId}-${chosenSize}-${chosenLayout}-${chosenCover}`;
+
+            const existing = cart.find(item => item.key === cartKey);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key: cartKey,
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    bg: product.bg,
+                    size: chosenSize,
+                    layout: chosenLayout,
+                    cover: chosenCover,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`Added "${product.name}" to your bag`);
+        }
+
+        function changeQty(key, delta) {
+            const item = cart.find(i => i.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.key !== key);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(key) {
+            cart = cart.filter(i => i.key !== key);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Header Badge
+            const badge = document.getElementById('cartBadge');
+            badge.textContent = totalItems;
+            if (totalItems > 0) {
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+            }
+
+            document.getElementById('cartCountText').textContent = `(${totalItems})`;
+            document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
+            document.getElementById('checkoutBtn').disabled = cart.length === 0;
+
+            // Free Shipping Bar (₹999 threshold)
+            const threshold = 999;
+            const remaining = Math.max(0, threshold - subtotal);
+            const progress = Math.min(100, (subtotal / threshold) * 100);
+            document.getElementById('shippingBar').style.width = `${progress}%`;
+            document.getElementById('shippingText').innerHTML = remaining > 0
+                ? `Add <span class="font-medium text-charcoal">₹${remaining}</span> more for complimentary shipping across India.`
+                : `<span class="text-sage-dark font-medium">You’ve unlocked free shipping across India!</span>`;
+
+            // Cart Items List
+            const itemsEl = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16">
+                        <div class="w-14 h-14 rounded-full bg-beige flex items-center justify-center text-charcoal-light mb-4">
+                            <i data-lucide="shopping-bag" class="w-6 h-6 stroke-[1.3]"></i>
+                        </div>
+                        <p class="font-serif text-xl text-charcoal mb-1">Your bag is currently empty</p>
+                        <p class="text-xs text-charcoal-light font-light mb-6">Explore our calm, crafted stationery to fill it up.</p>
+                        <button onclick="closeCart()" class="px-6 py-2.5 rounded-full bg-charcoal text-paper text-xs tracking-wide hover:bg-sage-dark transition-colors">
+                            Continue Browsing
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map(item => `
+                <div class="flex gap-4 pb-5 border-b border-sand/60">
+                    <img src="${(products.find(p => p.id === item.id) || {}).image || ''}" alt="" class="w-16 h-20 object-cover rounded-md border border-sand shrink-0 shadow-sm">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="font-serif text-lg leading-tight text-charcoal">${item.name}</h4>
+                                <button onclick="removeFromCart('${item.key}')" class="text-charcoal-light hover:text-terracotta p-0.5" aria-label="Remove item">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-charcoal-light mt-0.5">${item.size} • ${item.layout} • ${item.cover}</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-3">
+                            <div class="flex items-center border border-sand rounded-full overflow-hidden">
+                                <button onclick="changeQty('${item.key}', -1)" class="min-w-11 min-h-11 px-2.5 py-1 text-sm text-charcoal hover:bg-beige transition-colors">−</button>
+                                <span class="px-2 text-xs text-charcoal">${item.qty}</span>
+                                <button onclick="changeQty('${item.key}', 1)" class="min-w-11 min-h-11 px-2.5 py-1 text-sm text-charcoal hover:bg-beige transition-colors">+</button>
+                            </div>
+                            <span class="text-sm font-medium text-charcoal">₹${item.price * item.qty}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function setBodyScrollLocked(locked) {
+            document.body.classList.toggle('no-scroll', locked);
+        }
+
+        function openCart() {
+            document.getElementById('cartDrawerOverlay').classList.remove('hidden');
+            document.getElementById('cartDrawer').classList.remove('translate-x-full');
+            setBodyScrollLocked(true);
+        }
+
+        function closeCart() {
+            document.getElementById('cartDrawerOverlay').classList.add('hidden');
+            document.getElementById('cartDrawer').classList.add('translate-x-full');
+            setBodyScrollLocked(false);
+        }
+
+        function buildWhatsAppOrderMessage() {
+            const lines = [];
+            cart.forEach((item, index) => {
+                const product = products.find(p => p.id === item.id);
+                const amount = item.price * item.qty;
+                lines.push(`${index + 1}. *${item.name}*`);
+                if (product?.isPenSet) {
+                    lines.push(`   Pack: ${item.size}`);
+                    lines.push(`   Ink: ${item.layout}`);
+                    lines.push(`   Packaging: ${item.cover}`);
+                } else {
+                    lines.push(`   Size: ${item.size}`);
+                    lines.push(`   Page layout: ${item.layout}`);
+                    lines.push(`   Cover: ${item.cover}`);
+                }
+                lines.push(`   Quantity: ${item.qty}`);
+                lines.push(item.qty > 1
+                    ? `   Amount: ₹${amount} (₹${item.price} each)`
+                    : `   Amount: ₹${amount}`);
+                if (index < cart.length - 1) lines.push('');
+            });
+
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const shippingNote = total >= 999
+                ? 'This order qualifies for free shipping across India.'
+                : 'Free shipping applies on orders of ₹999 and above. Please confirm the shipping charge for this order.';
+
+            return [
+                'Hello Panna Sippa,',
+                '',
+                'I would like to place an order from your website.',
+                '',
+                '*Order*',
+                ...lines,
+                '',
+                `*Order total: ₹${total}*`,
+                shippingNote,
+                '',
+                'Kindly confirm availability, shipping, and payment details.',
+                '',
+                '*Delivery details*',
+                'Name:',
+                'Phone:',
+                'Address:',
+                'City / State:',
+                'Pincode:'
+            ].join('\n');
+        }
+
+        function simulateCheckout() {
+            if (cart.length === 0) return;
+            const message = buildWhatsAppOrderMessage();
+            window.open('https://wa.me/919657180690?text=' + encodeURIComponent(message), '_blank');
+        }
+
+        // Enquiry Modal
+        let enquirySubmitting = false;
+
+        function resetEnquiryModal() {
+            enquirySubmitting = false;
+            document.getElementById('enquiryForm').classList.remove('hidden');
+            document.getElementById('enquiryThanks').classList.add('hidden');
+        }
+
+        function openEnquiryModal(mode = 'gifting') {
+            resetEnquiryModal();
+            const isContact = mode === 'contact';
+            document.getElementById('enquiryEyebrow').textContent = isContact ? 'Contact' : 'Custom & Bulk Orders';
+            document.getElementById('enquiryTitle').textContent = isContact ? 'Get in Touch' : "Let's Curate Your Gift Box";
+            document.getElementById('enquiryIntro').textContent = isContact
+                ? 'Share your name, mobile, and email, and we’ll get back to you soon.'
+                : 'Tell us a little about your occasion or team, and we’ll send over a custom lookbook and quote within 24 hours.';
+            const modal = document.getElementById('enquiryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setBodyScrollLocked(true);
+        }
+
+        function closeEnquiryModal() {
+            const modal = document.getElementById('enquiryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            resetEnquiryModal();
+            setBodyScrollLocked(false);
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 3200);
+        }
+
+        // Event Listeners Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderFilters();
+            renderProducts();
+            updateCartUI();
+
+            // Cart open button
+            document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+
+            // Mobile menu
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                });
+            });
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768) {
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+
+            // Search toggle & live filter
+            const searchBar = document.getElementById('searchBar');
+            const searchInput = document.getElementById('searchInput');
+            document.getElementById('searchToggleBtn').addEventListener('click', () => {
+                searchBar.classList.toggle('hidden');
+                if (!searchBar.classList.contains('hidden')) searchInput.focus();
+            });
+            document.getElementById('searchCloseBtn').addEventListener('click', () => {
+                searchBar.classList.add('hidden');
+            });
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderProducts();
+                if (searchQuery.trim().length > 0) {
+                    document.getElementById('shop').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
+
+            // Waitlist form
+            document.getElementById('waitlistForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                document.getElementById('waitlistEmail').value = '';
+                document.getElementById('waitlistMsg').classList.remove('hidden');
+                showToast('Welcome to the Panna Sippa waitlist!');
+            });
+
+            document.getElementById('enquiryForm').addEventListener('submit', (e) => {
+                if (enquirySubmitting) return;
+                e.preventDefault();
+                enquirySubmitting = true;
+                e.target.classList.add('hidden');
+                document.getElementById('enquiryThanks').classList.remove('hidden');
+                setTimeout(() => {
+                    e.target.submit();
+                }, 2500);
+            });
+        });
+    </script>
+
+</body></html>
